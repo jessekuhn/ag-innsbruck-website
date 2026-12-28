@@ -1,0 +1,59 @@
+---
+/** „Womit können wir dir helfen?“: Einstieg aus Sicht der Studierenden auf der Startseite. */
+import { site } from "../config";
+import Icon from "./Icon.astro";
+
+const wege = [
+  { icon: "hut", titel: "Ich fange gerade an zu studieren", ziel: "Zum Innsbruck 1×1", href: "/ersti-1x1/" },
+  { icon: "frage", titel: "Ich habe eine Frage zum Studium", ziel: "Zur Studienvertretung", href: site.oeh.vertretungen },
+  { icon: "stimme", titel: "Ich will wählen gehen", ziel: "So läuft die ÖH-Wahl", href: "/oeh-wahl/" },
+  { icon: "gruppe", titel: "Ich will mitmachen", ziel: "Komm dazu", href: "#mitmachen" },
+  { icon: "paket", titel: "Ich will mit euch werben", ziel: "Kooperation anfragen", href: "/kooperation/" },
+] as const;
+---
+
+<section class="wide wege" aria-labelledby="wege-title">
+  <h2 id="wege-title">Womit können wir dir helfen?</h2>
+  <ul>
+    {
+      wege.map((w) => (
+        <li>
+          <a class="tile" href={w.href} {...(w.href.startsWith("http") ? { target: "_blank", rel: "noopener" } : {})}>
+            <span class="symbol"><Icon name={w.icon} size={32} /></span>
+            <span>
+              <strong>{w.titel}</strong>
+              <span class="ziel">{w.ziel} <Icon name="arrow" size={18} /></span>
+            </span>
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</section>
+
+<style>
+  .wege { padding-block: clamp(2rem, 4vw, 3.25rem) clamp(1rem, 2vw, 1.5rem); }
+  ul { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--gap); grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  li { grid-column: span 2; }
+  li:nth-child(n + 4) { grid-column: span 3; }
+  a { display: flex; align-items: center; gap: 1.1rem; height: 100%; transition: background 0.15s; }
+  a:hover { background: var(--peach); }
+  li:first-child a { background: var(--orange); }
+  li:first-child a:hover { background: var(--orange-hover); }
+  .symbol { flex: none; display: grid; place-items: center; width: 60px; height: 60px; border-radius: 14px; background: #fff; }
+  strong { display: block; font-size: 1.2rem; line-height: 1.25; font-weight: 800; letter-spacing: -0.01em; }
+  .ziel { display: inline-flex; align-items: center; gap: 0.35rem; margin-top: 0.3rem; }
+  .ziel :global(svg) { flex: none; transition: transform 0.15s; }
+  a:hover .ziel :global(svg) { transform: translateX(4px); }
+  @media (max-width: 960px) {
+    li:nth-child(n) { grid-column: span 3; }
+    li:first-child { grid-column: span 6; }
+  }
+  @media (max-width: 640px) {
+    li:nth-child(n) { grid-column: span 6; }
+    ul { gap: 0.6rem; }
+    a.tile { padding: 1rem; }
+    .symbol { width: 52px; height: 52px; }
+    strong { font-size: 1.1rem; }
+  }
+</style>

@@ -17,6 +17,7 @@ Was als Nächstes ansteht. Erledigtes abhaken, Neues unten im passenden Block er
 - [ ] Ältere Bilder durch aktuelle ersetzen: Luftbild, Goodie-Bags, Events, Kooperation
 - [ ] Zweites aktuelles Gruppenfoto, damit nicht dasselbe zweimal auf der Startseite steht
 - [ ] Gutscheinheft-Foto in voller Kameraauflösung (derzeit ein Screenshot)
+- [ ] Entscheiden, ob das Getränkefoto wieder auf die Startseite kommt (das Strapi-Feld „startseiteKlein“ wird derzeit nicht angezeigt)
 
 ## Videos
 
@@ -26,9 +27,9 @@ Was als Nächstes ansteht. Erledigtes abhaken, Neues unten im passenden Block er
 
 ## Texte lockerer gestalten
 
-- [ ] „Womit können wir dir helfen?“: Kacheln als Einstieg
-- [ ] Studienstart: Fließtext durch kurze Sprechblasen ersetzen
-- [ ] Erfolge: große Zahl und ein Satz, Details zum Aufklappen
+- [x] „Womit können wir dir helfen?“: Kacheln als Einstieg
+- [x] Studienstart: Fließtext durch kurze Sprechblasen ersetzen
+- [x] Erfolge: große Zahl und ein Satz, Details zum Aufklappen
 - [ ] ÖH-Wahl: Ablauf in drei Schritten statt Absätzen
 
 ## App

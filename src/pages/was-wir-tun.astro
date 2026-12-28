@@ -21,42 +21,52 @@ const bereiche = [
   },
 ];
 
+/** `zahl` groß, `satz` darunter, `text` klappt bei „Mehr dazu“ auf. */
 const erfolge = [
   {
-    title: "ÖH Academy",
+    zahl: "1.500+",
+    satz: "Studierende pro Semester lernen gratis in der ÖH Academy",
     text: "Mit der ÖH Academy haben wir ein sportliches und innovatives Angebot für Studierende geschafft und das Beste daran ist: es kostet dich nichts. Durch die ÖH Academy holen sich jedes Semester über 1.500 Studierende kostenlos nützliche Kompetenzen für und rund um das Studium ab. Außerdem ist unser Sportangebot die perfekte Möglichkeit, um neue Freunde kennenzulernen. Dieses Projekt wurde von uns geschaffen.",
   },
   {
-    title: "Beibehaltung des 5. Prüfungsantrittes",
+    zahl: "5.",
+    satz: "Prüfungsantritt eingeführt und verteidigt",
     text: "Im Jahr 2011 haben wir den 5. Prüfungsantritt eingeführt und 2018 haben wir ihn entgegen des Strebens des Rektorats erfolgreich verteidigt. Dieses Bestreben kommt leider immer wieder – trotz der Einführung des „Härtefallantrittes“!",
   },
   {
-    title: "Ausbau der Psychologischen Studierendenberatung",
-    text: "Leistungsdruck, Prüfungsangst oder gar Depressionen können durch die gehemmte Leistungsfähigkeit zu einer längeren Studiendauer führen, Studierende dürfen hier nicht im Regen stehen gelassen werden!",
-  },
-  {
-    title: "Erster Antritt der Ergänzungsprüfungen gratis",
-    text: "An der Uni Innsbruck braucht man in über 25 Studiengängen das kleine Latinum. Wir haben erreicht, dass der 1. Antritt kostenlos ist.",
-  },
-  {
-    title: "3. Prüfungstermin bleibt",
-    text: "In der Novelle des Universitätsgesetzes war eine Reduktion der Prüfungsantritte vorgesehen. Wir haben klar gesagt: das geht nicht! Man kann von uns Studierenden nicht verlangen mehr Leistung zu erbringen, uns aber gleichzeitig weniger Antritte hierfür anbieten. Durch den Einsatz der AG konnte eine Beibehaltung des 3. Termins erreicht werden!",
-  },
-  {
-    title: "Erlass der Studiengebühren für Berufstätige",
-    text: "Studierende, die für die Finanzierung ihres Studiums arbeiten gehen, dürfen nicht noch durch Studiengebühren bestraft werden, nach harten Verhandlungen konnten wir diese wichtige Forderung erfolgreich umsetzen.",
-  },
-  {
-    title: "Uni-App",
-    text: "Die Uni musste ins 21. Jahrhundert gebracht werden und hierzu war eine Uni App unerlässlich. 2019 konnte durch unseren unermüdlichen Einsatz endlich eine offizielle App der Uni Innsbruck erreicht werden. Von News-Updates, Kalendersynchronisation, Prüfungsergebnisse, digitaler Uni-Wegweiser und Mensaspeiseplan, hält die App viele spannende Features zur Erleichterung unseres Uni-Alltages bereit! Wir arbeiten hier auch natürlich laufend an Verbesserungen.",
-  },
-  {
-    title: "Semesterticket Tirol 229,90 €",
+    zahl: "229,90 €",
+    satz: "für ein Semester Öffis in ganz Tirol",
     text: "Um 229,90 Euro mit Bus, Bahn und Tram durch ganz Tirol und die Kernzone Innsbruck! Nun ist die Anpassung der Altersgrenze unser nächstes Ziel – Studieren ist für alle da. Öffis müssen das auch sein.",
   },
   {
-    title: "Gratis Office 365 für alle Studierende",
+    zahl: "1.",
+    satz: "Antritt bei Ergänzungsprüfungen ist gratis",
+    text: "An der Uni Innsbruck braucht man in über 25 Studiengängen das kleine Latinum. Wir haben erreicht, dass der 1. Antritt kostenlos ist.",
+  },
+  {
+    zahl: "3.",
+    satz: "Prüfungstermin bleibt",
+    text: "In der Novelle des Universitätsgesetzes war eine Reduktion der Prüfungsantritte vorgesehen. Wir haben klar gesagt: das geht nicht! Man kann von uns Studierenden nicht verlangen mehr Leistung zu erbringen, uns aber gleichzeitig weniger Antritte hierfür anbieten. Durch den Einsatz der AG konnte eine Beibehaltung des 3. Termins erreicht werden!",
+  },
+  {
+    zahl: "0 €",
+    satz: "für Office 365, für alle Studierenden",
     text: "Word, Excel und PowerPoint dürfen in der heutigen Zeit kein Luxus für die Studierenden sein.",
+  },
+  {
+    zahl: "Beratung",
+    satz: "Psychologische Hilfe für Studierende ausgebaut",
+    text: "Leistungsdruck, Prüfungsangst oder gar Depressionen können durch die gehemmte Leistungsfähigkeit zu einer längeren Studiendauer führen, Studierende dürfen hier nicht im Regen stehen gelassen werden!",
+  },
+  {
+    zahl: "0 €",
+    satz: "Studiengebühren für Berufstätige",
+    text: "Studierende, die für die Finanzierung ihres Studiums arbeiten gehen, dürfen nicht noch durch Studiengebühren bestraft werden, nach harten Verhandlungen konnten wir diese wichtige Forderung erfolgreich umsetzen.",
+  },
+  {
+    zahl: "App",
+    satz: "der Uni Innsbruck: seit 2019 am Handy",
+    text: "Die Uni musste ins 21. Jahrhundert gebracht werden und hierzu war eine Uni App unerlässlich. 2019 konnte durch unseren unermüdlichen Einsatz endlich eine offizielle App der Uni Innsbruck erreicht werden. Von News-Updates, Kalendersynchronisation, Prüfungsergebnisse, digitaler Uni-Wegweiser und Mensaspeiseplan, hält die App viele spannende Features zur Erleichterung unseres Uni-Alltages bereit! Wir arbeiten hier auch natürlich laufend an Verbesserungen.",
   },
 ];
 ---
@@ -82,8 +92,11 @@ const erfolge = [
         {
           erfolge.map((e) => (
             <li class="tile">
-              <h3 class="tile-title">{e.title}</h3>
-              <p>{e.text}</p>
+              <h3><span class="zahl">{e.zahl}</span> {e.satz}</h3>
+              <details>
+                <summary>Mehr dazu<span class="sr-only">: {e.zahl} {e.satz}</span></summary>
+                <p>{e.text}</p>
+              </details>
             </li>
           ))
         }
@@ -96,13 +109,26 @@ const erfolge = [
 
 <style>
   .erfolge { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--gap); grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  /* Neun Erfolge + drei doppelt breite Kacheln = vier volle Reihen */
-  .erfolge li:nth-child(1), .erfolge li:nth-child(4), .erfolge li:nth-child(8) { grid-column: span 2; }
+  .erfolge li { display: flex; flex-direction: column; justify-content: space-between; gap: 1.1rem; }
+  .erfolge:has([open]) li { justify-content: flex-start; }
   .erfolge li:nth-child(1) { background: var(--ink); color: #fff; }
-  .erfolge li:nth-child(4) { background: var(--peach); }
-  .erfolge li:nth-child(8) { background: var(--orange); }
+  .erfolge li:nth-child(3) { background: var(--orange); }
+  .erfolge li:nth-child(4), .erfolge li:nth-child(8) { background: var(--peach); }
+  .erfolge h3 { margin: 0; font-size: 1.2rem; line-height: 1.35; font-weight: 600; letter-spacing: 0; }
+  .zahl { display: block; margin-bottom: 0.7rem; font-size: clamp(2.9rem, 4.6vw, 4.3rem); line-height: 1; font-weight: 800; letter-spacing: -0.045em; }
+  summary { display: inline-flex; align-items: center; gap: 0.5rem; padding-block: 0.4rem; font-weight: 700; cursor: pointer; list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "+"; font-size: 1.5rem; line-height: 1; transition: transform 0.15s; }
+  [open] summary::after { transform: rotate(45deg); }
+  summary:hover { text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 2px; }
+  summary:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+  details p { margin: 0.5rem 0 0; }
   @media (max-width: 960px) {
+    .erfolge { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .erfolge li:last-child { grid-column: span 2; }
+  }
+  @media (max-width: 600px) {
     .erfolge { grid-template-columns: minmax(0, 1fr); }
-    .erfolge li:nth-child(n) { grid-column: auto; }
+    .erfolge li:last-child { grid-column: auto; }
   }
 </style>

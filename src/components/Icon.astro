@@ -1,7 +1,7 @@
 ---
 /** Kleine Inline-Symbole (keine externe Icon-Bibliothek). */
 interface Props {
-  name: "instagram" | "mail" | "download" | "arrow" | "menu" | "close" | "calendar";
+  name: "instagram" | "mail" | "download" | "arrow" | "menu" | "close" | "calendar" | "hut" | "frage" | "stimme" | "gruppe" | "paket";
   size?: number;
 }
 const { name, size } = Astro.props;
@@ -13,6 +13,11 @@ const paths: Record<Props["name"], string> = {
   arrow: '<path d="M5 12h14"/><path d="m13 6 6 6-6 6"/>',
   menu: '<path d="M4 7h16M4 12h16M4 17h16"/>',
   close: '<path d="M6 6l12 12M18 6 6 18"/>',
+  hut: '<path d="m2 9 10-5 10 5-10 5z"/><path d="M6 11.5V16c2 2 10 2 12 0v-4.500M22 9v5"/>',
+  frage: '<path d="M4 5h16v11H11l-4 4v-4H4z"/><path d="M8 9.500h8M8 12.500h5"/>',
+  stimme: '<rect x="4" y="4" width="16" height="16" rx="2"/><path d="m8 8 8 8M16 8l-8 8"/>',
+  gruppe: '<circle cx="8" cy="8" r="3"/><circle cx="17" cy="9" r="2.400"/><path d="M2.500 19c0-7 11-7 11 0M15 14.500c3.500-.8 6.500 1 6.500 4.500"/>',
+  paket: '<path d="M4 8h16v11H4z"/><path d="m4 8 3-4h10l3 4M12 8v11"/>',
   calendar: '<rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',
 };
 ---

@@ -4,10 +4,12 @@ import JoinCta from "../components/JoinCta.astro";
 import Icon from "../components/Icon.astro";
 import { site } from "../config";
 import Bild from "../components/Bild.astro";
-import { getEinsMalEins, getFotos } from "../lib/cms";
+import { getEinsMalEins, getFotos, getTeam } from "../lib/cms";
 
 const photo = (await getFotos()).studienstart;
 const guide = await getEinsMalEins();
+/** Die Sprechblasen „sprechen“ abwechselnd die ersten beiden Personen aus dem ÖH-Vorsitz. */
+const [eins, zwei = eins] = (await getTeam()).oehVorsitz;
 ---
 
 <Base title={site.einsMalEins.title} description="Das Innsbruck 1×1 der AG: alle Infos und Tipps für deinen Studienstart an der Uni Innsbruck als PDF.">
@@ -20,24 +22,19 @@ const guide = await getEinsMalEins();
 
   <section class="section">
     <div class="container layout">
-      <div class="prose">
-        <p>
-          So wie wir vor einigen Jahren, stehst nun Du am Beginn Deines Studiums an der Uni Innsbruck. Ein
-          neuer Lebensabschnitt beginnt. Damit Du den Start in diese Ära so gut wie möglich meistern wirst,
-          haben wir uns überlegt, wie wir Dir bestmöglich zur Seite stehen können.
-        </p>
-        <p>
-          So haben wir uns zurückversetzt an den Beginn unseres Studiums und sind in uns gegangen, welche
-          Informationen wir gerne früher gehabt und welche Tipps wir gerne früher bekommen hätten. Genau diese
-          Fragen wollen wir Dir mithilfe dieses {site.einsMalEins.title} beantworten.
-        </p>
-        <p>
-          So wünschen wir Dir einen erfolgreichen und angenehmen Start in Dein Studium! Genieße die Zeit! Du
-          kannst Dich natürlich auch bei sämtlichen sonstigen Fragen und Problemen bei uns melden.
-        </p>
-        <p>Und eines können wir Dir bereits jetzt versprechen:</p>
-        <p class="promise">Wir lassen Dich nicht im Regen stehen!</p>
-        <p>Eure AktionsGemeinschaft Innsbruck</p>
+      <div class="chat">
+        <div class="zeile">
+          {eins?.bild && <span class="kopf"><Bild bild={eins.bild} alt={eins.name} widths={[320]} sizes="150px" loading="eager" /></span>}
+          <p>Wir waren auch mal Erstis. Und hatten tausend Fragen.</p>
+        </div>
+        <div class="zeile rechts">
+          {zwei?.bild && <span class="kopf"><Bild bild={zwei.bild} alt={zwei.name} widths={[320]} sizes="150px" loading="eager" /></span>}
+          <p>Was wir damals gern gewusst hätten, steht jetzt im {site.einsMalEins.title}.</p>
+        </div>
+        <div class="zeile">
+          {eins?.bild && <span class="kopf"><Bild bild={eins.bild} alt={eins.name} widths={[320]} sizes="150px" loading="eager" /></span>}
+          <p>Noch was offen? <a href={site.instagram.url} target="_blank" rel="noopener">Schreib uns</a>. Wir lassen dich nicht im Regen stehen!</p>
+        </div>
       </div>
 
       <aside class="download tile">
@@ -58,7 +55,25 @@ const guide = await getEinsMalEins();
 
 <style>
   .layout { display: grid; grid-template-columns: 1.4fr 1fr; gap: clamp(2rem, 5vw, 4rem); align-items: start; }
-  .promise { font-size: 1.7rem; font-weight: 800; letter-spacing: -0.02em; line-height: 1.2; }
+  .chat { display: grid; gap: 1.5rem; }
+  .zeile { display: flex; align-items: flex-end; gap: 0.9rem; }
+  .rechts { flex-direction: row-reverse; }
+  .kopf { flex: none; width: 84px; height: 84px; border-radius: 50%; overflow: hidden; }
+  /* Porträt vergrößert, damit im Kreis vor allem das Gesicht zu sehen ist */
+  .kopf :global(img) { width: 170%; max-width: none; margin: -14% 0 0 -35%; }
+  .zeile p { margin: 0; padding: 1.15rem 1.5rem; max-width: 24em; background: var(--surface); border-radius: 24px 24px 24px 4px; font-size: clamp(1.15rem, 1.9vw, 1.45rem); line-height: 1.35; font-weight: 700; letter-spacing: -0.01em; }
+  .rechts p { background: var(--orange); border-radius: 24px 24px 4px 24px; }
+  .zeile a { text-decoration-color: var(--orange); text-decoration-thickness: 3px; text-underline-offset: 4px; }
+  @media (prefers-reduced-motion: no-preference) {
+    .zeile { animation: auf 0.45s ease-out backwards; }
+    .zeile:nth-child(2) { animation-delay: 0.35s; }
+    .zeile:nth-child(3) { animation-delay: 0.7s; }
+    @keyframes auf { from { opacity: 0; transform: translateY(14px); } }
+  }
+  @media (max-width: 600px) {
+    .kopf { width: 60px; height: 60px; }
+    .zeile p { padding: 0.95rem 1.15rem; }
+  }
   .download { position: sticky; top: 100px; }
   .download h2 { font-size: 1.4rem; }
   .download :global(.img) { display: block; margin-top: 1.25rem; border-radius: var(--radius-s) var(--radius-s) 0 0; aspect-ratio: 2 / 1; object-fit: cover; object-position: bottom; width: 100%; }
