@@ -41,9 +41,10 @@ const guide = await getEinsMalEins();
       </div>
 
       <aside class="download tile">
-        <Bild bild={photo} alt="" widths={[480]} sizes="380px" class="img" />
         <h2>Jetzt herunterladen</h2>
         <p class="muted">Unser {site.einsMalEins.title} als PDF-Dokument: alle Infos zum Studienstart.</p>
+        {/* Die beiden zeigen nach unten: Der Knopf muss direkt unter dem Foto bleiben. */}
+        <Bild bild={photo} alt="" widths={[480, 800]} sizes="(max-width: 860px) 100vw, 440px" class="img" />
         <a class="btn btn-primary" href={guide.pdf} target="_blank" rel="noopener">
           <Icon name="download" /> PDF öffnen
         </a>
@@ -60,8 +61,9 @@ const guide = await getEinsMalEins();
   .promise { font-size: 1.7rem; font-weight: 800; letter-spacing: -0.02em; line-height: 1.2; }
   .download { position: sticky; top: 100px; }
   .download h2 { font-size: 1.4rem; }
-  .download :global(.img) { border-radius: var(--radius-s); margin-bottom: 1.25rem; aspect-ratio: 16 / 10; object-fit: cover; width: 100%; }
-  .meta { font-size: 0.95rem; margin: 0.75rem 0 0; }
+  .download :global(.img) { display: block; margin-top: 1.25rem; border-radius: var(--radius-s) var(--radius-s) 0 0; aspect-ratio: 2 / 1; object-fit: cover; object-position: bottom; width: 100%; }
+  .download .btn { display: flex; justify-content: center; border-radius: 0 0 var(--radius-s) var(--radius-s); font-size: 1.15rem; padding-block: 1rem; }
+  .meta { font-size: 0.95rem; margin: 0.75rem 0 0; text-align: center; }
   @media (max-width: 860px) {
     .layout { grid-template-columns: 1fr; }
     .download { position: static; order: -1; }

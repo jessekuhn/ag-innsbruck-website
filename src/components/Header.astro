@@ -1,7 +1,7 @@
 ---
 import { nav, site } from "../config";
 import Icon from "./Icon.astro";
-import logo from "../assets/logo-orange.svg";
+import logo from "../assets/logo.svg";
 
 const current = Astro.url.pathname;
 ---
@@ -9,7 +9,7 @@ const current = Astro.url.pathname;
 <header class="site-header">
   <div class="wide bar">
     <a href="/" class="logo" aria-label="AG Innsbruck – Startseite">
-      <img src={logo.src} width="82" height="56" alt="" />
+      <img src={logo.src} width="200" height="52" alt="" />
     </a>
 
     <nav class="nav" id="site-nav" aria-label="Hauptnavigation">

@@ -36,7 +36,7 @@ export const fakultaeten: Group[] = [
     people: [
       { name: "Alexander Gasteiger", role: "Vorsitzender", photo: "gasteiger" },
       { name: "Jan Bruckbauer", role: "1. Stv. Vorsitzender", photo: "bruckbauer" },
-      { name: "Alois Schmidinger", role: "2. Stv. Vorsitzender" },
+      { name: "Alois Schmidinger", role: "2. Stv. Vorsitzender", photo: "schmidinger" },
     ],
   },
   {

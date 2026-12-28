@@ -31,6 +31,8 @@ Node 22 oder neuer.
 | Farben, Schrift | `src/styles/global.css` (CI: Orange #EF7B1F, wie die AG-App) |
 | Impressum / Datenschutz | `src/pages/impressum.astro`, `src/pages/datenschutzerklaerung.astro` |
 
+Offene Aufgaben stehen in [BACKLOG.md](BACKLOG.md).
+
 ## Verbindung zu Strapi
 
 `STRAPI_URL` in `.env` (Vorlage: `.env.example`). Die Abfragen stehen in `src/lib/cms.ts`.
