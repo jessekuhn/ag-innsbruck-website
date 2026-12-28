@@ -24,7 +24,7 @@ Node 22 oder neuer.
 
 | Was | Datei |
 |---|---|
-| E-Mail, Instagram-Link, Wahltermin, Menü | `src/config.ts` |
+| E-Mail, Links zu Instagram und ÖH, Wahltermin, Menü | `src/config.ts` |
 | Forderungen | `src/data/forderungen.ts` |
 | Kacheln und Texte der Startseite | `src/pages/index.astro` |
 | Kooperationsformate | `src/pages/kooperation.astro` (Liste `formate`) |
@@ -36,6 +36,8 @@ Node 22 oder neuer.
 `STRAPI_URL` in `.env` (Vorlage: `.env.example`). Die Abfragen stehen in `src/lib/cms.ts`.
 
 - `npm run build` holt alles aus Strapi und kopiert die Bilder nach `dist/`. Läuft Strapi nicht, bricht der Build ab.
+- Die ÖH-Newsletter auf „Aktuelles“ holt jeder Build automatisch von oehweb.at (`src/lib/newsletter.ts`).
+- Die alten Beiträge (2021/22) sind nur noch über ihre Adresse erreichbar, nicht mehr verlinkt.
 - `npm run dev` zeigt ohne Strapi die alten Inhalte aus `src/` (mit Warnung im Terminal).
 - Ohne `STRAPI_URL` läuft die Website ganz ohne CMS mit `src/data/`, `src/content/` und `src/assets/`.
 

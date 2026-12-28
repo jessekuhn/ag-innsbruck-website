@@ -70,19 +70,19 @@ export const forderungen: Forderung[] = [
       {
         title: "4 € Mensabon für alle!",
         text: [
-          "Damit die Mensa (wo sie auch grad offen haben sollte) wieder leistbar für dich ist, fordern wir eine Erhöhung des Mensabons auf 4 €! Einen ähnlichen Schritt hat die AG Innsbruck bereits vor vielen Jahren getätigt. Damit wir diesen wieder tätigen können, braucht es deine Stimme!",
+          "Damit die Mensa wieder leistbar für dich ist, fordern wir eine Erhöhung des Mensabons auf 4 €! Einen ähnlichen Schritt hat die AG Innsbruck bereits vor vielen Jahren getätigt. Damit wir diesen wieder tätigen können, braucht es deine Stimme!",
         ],
       },
       {
-        title: "Wiedereröffnung der Mensen",
+        title: "Billigeres Mensaessen",
         text: [
-          "Das Debakel kam spontan: Die Mensen sperrten alle zu und stehen brach! Das Campus-Leben lebt von einem Ort des Austauschs – daher fordern wir die rasche Wiedereröffnung der Mensen. Nicht nur zum kosteneffizienten Essen, sondern auch als Lernraum und Ort des Austauschs, damit die Uni lebt!",
+          "Die Mensen sind wieder offen. Jetzt muss das Essen dort auch billiger werden! Wir fordern günstigere Preise, damit du dir das Mittagessen am Campus leisten kannst. Denn die Mensa ist auch ein Ort des Austauschs, damit die Uni lebt!",
         ],
       },
       {
         title: "Gratis Stadtrad-Aktion beibehalten",
         text: [
-          "Das Stadtrad kann man sich aus dem Stadtbild Innsbrucks fast nicht mehr wegdenken. Die Prioritätensetzung der aktuellen ÖH lässt dies aber nicht evident werden. Wir fordern einen Erhalt der AG-initiierten Aktion, damit Studierende sich kostengünstig von A nach G bewegen können!",
+          "Das Stadtrad kann man sich aus dem Stadtbild Innsbrucks fast nicht mehr wegdenken. Wir fordern einen Erhalt der AG-initiierten Aktion, damit Studierende sich kostengünstig von A nach G bewegen können!",
         ],
       },
       {

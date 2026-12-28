@@ -19,6 +19,14 @@ export const site = {
     url: "https://www.instagram.com/ag_innsbruck/",
   },
 
+  /** ÖH Innsbruck: Links auf Startseite, Wahlseite und Aktuelles. */
+  oeh: {
+    url: "https://www.oehweb.at/",
+    news: "https://www.oehweb.at/news/",
+    vertretungen: "https://www.oehweb.at/fakultaetsvertretungen-fv/",
+    instagram: "https://www.instagram.com/oeh_innsbruck/",
+  },
+
   /** Innsbruck 1×1 für Erstsemestrige. Die Datei liegt unter public/downloads/. */
   einsMalEins: {
     title: "Innsbruck 1×1",

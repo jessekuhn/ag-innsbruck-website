@@ -1,25 +1,41 @@
 ---
 import Base from "../layouts/Base.astro";
-import NewsCards from "../components/NewsCards.astro";
-import { getBeitraege } from "../lib/cms";
+import Icon from "../components/Icon.astro";
+import { getNewsletter } from "../lib/newsletter";
 import { site } from "../config";
 
-const posts = await getBeitraege();
+const newsletter = await getNewsletter();
+const fmt = new Intl.DateTimeFormat("de-AT", { day: "numeric", month: "long", year: "numeric" });
 ---
 
-<Base title="Aktuelles" description="Beiträge, Positionen und Kriterienkataloge der AktionsGemeinschaft Innsbruck.">
+<Base title="Aktuelles" description="Neuigkeiten der AktionsGemeinschaft Innsbruck auf Instagram und die Newsletter der ÖH Innsbruck.">
   <section class="page-hero">
     <div class="container">
       <h1>Aktuelles</h1>
-      <p class="lead">
-        Unsere Positionen und Beiträge. Die neuesten Infos zu Events und Aktionen findest du auf{" "}
-        <a href={site.instagram.url} target="_blank" rel="noopener" class="link">Instagram</a>.
-      </p>
+      <p class="lead">Events, Aktionen und Neuigkeiten der AG findest du auf Instagram.</p>
+      <div class="btn-row"><a class="btn btn-primary" href={site.instagram.url} target="_blank" rel="noopener">
+        <Icon name="instagram" /> @{site.instagram.handle}
+      </a></div>
     </div>
   </section>
-  <section class="section">
+
+  <section class="section" aria-labelledby="newsletter">
     <div class="wide">
-      <NewsCards posts={posts} />
+      <div class="section-head">
+        <h2 id="newsletter">Newsletter der ÖH</h2>
+        <a class="link" href={site.oeh.news} target="_blank" rel="noopener">Alle News der ÖH</a>
+      </div>
+      {newsletter.length === 0 && <p>Die Newsletter findest du auf der Seite der ÖH Innsbruck.</p>}
+      <div class="grid grid-4">
+        {
+          newsletter.map((n) => (
+            <a class="tile tile-split" href={n.url} target="_blank" rel="noopener">
+              <h3 class="tile-title">{n.title}</h3>
+              <time datetime={n.date.toISOString().slice(0, 10)}>{fmt.format(n.date)}</time>
+            </a>
+          ))
+        }
+      </div>
     </div>
   </section>
 </Base>

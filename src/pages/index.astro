@@ -29,9 +29,9 @@ const [, wahlTage, wahlMonat] = site.election.label.match(/^(\S+)\s(.+)$/)!;
       fetchpriority="high"
     />
     <div class="claim">
-      <h1>Die AG, das sind wir alle.</h1>
+      <h1>Wir sind die <span>AktionsGemeinschaft</span></h1>
       <div>
-        <p>Studierende, die sich ehrenamtlich für dein Studium an der Uni Innsbruck einsetzen. Unabhängig und das ganze Jahr.</p>
+        <p>Deine Vertretung an der Universität Innsbruck</p>
         <a class="btn btn-primary" href="#mitmachen">Komm dazu</a>
       </div>
     </div>
@@ -48,9 +48,9 @@ const [, wahlTage, wahlMonat] = site.election.label.match(/^(\S+)\s(.+)$/)!;
 
     <Bild bild={fotos.startKlein} alt="Getränk an einer Bar im Freien, dahinter die Innsbrucker Berge" widths={[480, 800]} sizes="(max-width: 600px) 100vw, 25vw" class="photo" />
 
-    <a class="tile tile-peach tile-split" href="/wer-wir-sind/#fv">
+    <a class="tile tile-peach tile-split" href={site.oeh.vertretungen} target="_blank" rel="noopener">
       <h2 class="tile-title">Fragen zum Studium?</h2>
-      <p>Wohnung, StEOP, Prüfungsantritte: Deine Fakultätsvertretung berät dich.</p>
+      <p>Melde dich bei deiner Studienvertretung! Alle Fakultäts- und Studienvertretungen findest du auf der Seite der ÖH.</p>
     </a>
 
     <a class="tile tile-orange tile-split" href="/oeh-wahl/">
@@ -61,7 +61,7 @@ const [, wahlTage, wahlMonat] = site.election.label.match(/^(\S+)\s(.+)$/)!;
     <Bild bild={fotos.startTeam} alt="AG-Mitglieder unterhalten sich auf den Stufen der Universität" widths={[480, 800, 1200]} sizes="(max-width: 600px) 100vw, 50vw" class="photo w2" />
 
     <a class="tile tile-split" href="/was-wir-tun/#erfolge">
-      <h2 class="tile-title number">206,40 €</h2>
+      <h2 class="tile-title number">229,90 €</h2>
       <p>Semesterticket Tirol. Einer von vielen Erfolgen, die du täglich nutzt.</p>
     </a>
   </section>
@@ -98,10 +98,11 @@ const [, wahlTage, wahlMonat] = site.election.label.match(/^(\S+)\s(.+)$/)!;
 </Base>
 
 <style>
-  .hero { display: grid; grid-template-columns: 1.9fr 1fr; min-height: min(600px, 78vh); border-radius: var(--radius); overflow: hidden; background: var(--orange); }
+  .hero { display: grid; grid-template-columns: 1.5fr 1fr; min-height: min(600px, 78vh); border-radius: var(--radius); overflow: hidden; background: var(--orange); }
   .hero :global(img) { width: 100%; height: 100%; min-height: 280px; object-fit: cover; object-position: 50% 40%; }
   .claim { padding: clamp(1.75rem, 3.2vw, 3rem); display: flex; flex-direction: column; justify-content: space-between; gap: 2.5rem; }
-  .claim h1 { margin: 0; font-size: clamp(2.4rem, 4.3vw, 4rem); }
+  .claim h1 { margin: 0; font-size: clamp(1.7rem, 3.1vw, 3.1rem); }
+  .claim h1 span { display: block; }
   .claim p { font-size: 1.15rem; font-weight: 500; margin-bottom: 1.5rem; }
 
   .mosaic { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: minmax(300px, auto); gap: var(--gap); margin-top: var(--gap); }
@@ -126,6 +127,7 @@ const [, wahlTage, wahlMonat] = site.election.label.match(/^(\S+)\s(.+)$/)!;
   @media (max-width: 900px) {
     .hero, .heft { grid-template-columns: 1fr; }
     .hero { min-height: 0; }
+    .claim h1 { font-size: clamp(1.1rem, 6.5vw, 3.4rem); }
     .mosaic { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: minmax(240px, auto); }
   }
   @media (max-width: 600px) {

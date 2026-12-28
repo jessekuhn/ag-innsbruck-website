@@ -8,17 +8,18 @@ export type Group = { title: string; intro?: string; people: Person[] };
 export const vorstand: Person[] = [
   { name: "Julian Herb", role: "Obmann", photo: "herb" },
   { name: "Gabriela Crnov", role: "1. Obmann-Stellvertreterin", photo: "crnov" },
-  { name: "Tobias Rungg", role: "2. Obmann-Stellvertreter", photo: "rungg" },
-  { name: "Lukas Plattner", role: "Generalsekretär", photo: "plattner" },
+  { name: "Emma Heinzle", role: "Generalsekretärin" },
   { name: "Benjamin Ebner", role: "Finanzreferent", photo: "ebner" },
   { name: "Kim Schneider", role: "Medienreferentin", photo: "schneider" },
-  { name: "Andreas Regele", role: "Organisationsreferent", photo: "regele" },
-  { name: "Claus Schwendinger", role: "Sponsoringreferent", photo: "schwendinger" },
+  { name: "Hanna Türk", role: "Organisationsreferentin" },
+  { name: "Jonas Ratzenböck", role: "Sponsoringreferent", photo: "ratzenboeck" },
+  { name: "Linda Dörn", role: "ÖH-Vorsitzende" },
+  { name: "Jesse Kuhn", role: "2. Stv. ÖH-Vorsitzender" },
 ];
 
 export const oehVorsitz: Person[] = [
-  { name: "Julian Herb", role: "ÖH Vorsitzender", photo: "herb" },
-  { name: "Gabriela Crnov", role: "Stellvertretende Vorsitzende", photo: "crnov" },
+  { name: "Linda Dörn", role: "ÖH-Vorsitzende" },
+  { name: "Jesse Kuhn", role: "2. Stv. ÖH-Vorsitzender" },
 ];
 
 export const fakultaeten: Group[] = [
@@ -26,8 +27,8 @@ export const fakultaeten: Group[] = [
     title: "FV SoWi",
     people: [
       { name: "Hannah Wiedemann", role: "Vorsitzende" },
-      { name: "Jesse Kuhn", role: "1. Stv. Vorsitzender" },
-      { name: "Ana-Larisa Sasu", role: "2. Stv. Vorsitzende" },
+      { name: "Ana-Larisa Sasu", role: "1. Stv. Vorsitzende" },
+      { name: "Luk Holzner", role: "2. Stv. Vorsitzender" },
     ],
   },
   {
@@ -35,15 +36,14 @@ export const fakultaeten: Group[] = [
     people: [
       { name: "Alexander Gasteiger", role: "Vorsitzender", photo: "gasteiger" },
       { name: "Jan Bruckbauer", role: "1. Stv. Vorsitzender", photo: "bruckbauer" },
-      { name: "Veronika Stüger", role: "2. Stv. Vorsitzende", photo: "stueger" },
+      { name: "Alois Schmidinger", role: "2. Stv. Vorsitzender" },
     ],
   },
   {
     title: "FV NatWi Technik",
     people: [
       { name: "Claus Schwendinger", role: "Vorsitzender", photo: "schwendinger" },
-      { name: "Christopher Kelter", role: "1. Stv. Vorsitzender", photo: "kelter" },
-      { name: "Elias Walder", role: "2. Stv. Vorsitzender", photo: "walder" },
+      { name: "Elias Walder", role: "1. Stv. Vorsitzender", photo: "walder" },
     ],
   },
   {
