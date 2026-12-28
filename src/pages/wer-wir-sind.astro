@@ -1,0 +1,111 @@
+---
+import Base from "../layouts/Base.astro";
+import PersonCard from "../components/PersonCard.astro";
+import JoinCta from "../components/JoinCta.astro";
+import { getTeam } from "../lib/cms";
+
+const { vorstand, oehVorsitz, fakultaeten } = await getTeam();
+
+const werte = [
+  {
+    title: "Unabhängig",
+    text: "Unsere Vertretung ist von Studierenden für Studierende. Wir vertreten dabei rein die Interessen aller Studierenden an der Universität Innsbruck und nicht die Interessen einer Partei. Uns sind alle Studierenden gleich wichtig.",
+  },
+  {
+    title: "Studieren ist teuer genug",
+    text: "Ganz unter diesem Motto erscheint jedes Semester unser beliebtes Gutscheinheft! Wir kümmern uns um Kooperationen mit verschiedenen Partnern: Goodie-Bags, Säfte, Süßigkeiten uvm., damit ihr Vergünstigungen und Gutscheine bekommt, die wirklich was bringen!",
+  },
+  {
+    title: "Studieren zur besten Zeit des Lebens machen",
+    text: "Studieren soll Spaß machen! Aus diesem Grund veranstalten wir regelmäßig unsere legendären Partys, Caipistände, Glühweinstände, Kuchenstände, Bubblesoccer etc.",
+  },
+  {
+    title: "Professionelle Arbeit",
+    text: "Wir finden, Studierende haben verdient, professionell und verlässlich vertreten zu werden. Unsere Arbeit in den Fachschaften und der ÖH so gut wie möglich zu machen, ist daher für uns eines der wichtigsten Ziele. Auf uns kannst du dich verlassen.",
+  },
+  {
+    title: "Serviceorientiert",
+    text: "Wir wollen konkret Dinge verbessern und Projekte für Studierende umsetzen. Unsere Mitglieder sind Studienvertreter, arbeiten in der ÖH oder auf den Fachschaften, um Dir den besten Service zu bieten.",
+  },
+  {
+    title: "Vertretung statt Gesellschaftspolitik",
+    text: "Wir konzentrieren uns darauf, wofür wir gewählt wurden und wofür der ÖH-Beitrag gedacht ist: und zwar darauf, Studierende bestmöglich zu vertreten und nicht, um Gesellschaftspolitik auch noch auf Studierendenebene zu bringen. Wir vertreten die Studierenden aus Freude an der Sache und betrachten es nicht als politisches Sprungbrett oder Promo-Plattform für Demos.",
+  },
+];
+---
+
+<Base title="Wer wir sind" description="Die AktionsGemeinschaft ist die größte unabhängige Studierendengruppe an der Uni Innsbruck. Lerne unsere Werte, unseren Vorstand und unsere Vertreter:innen kennen.">
+  <section class="page-hero">
+    <div class="container">
+      <h1>Wer wir sind</h1>
+      <p class="lead">
+        Die AktionsGemeinschaft ist die größte unabhängige und selbstständige Studierendengruppe an der Uni
+        Innsbruck. Unser Ziel ist es, die Interessen der Studierenden gegenüber der Universität und der
+        Öffentlichkeit bestmöglich zu vertreten. Eine starke Studierendenvertretung muss entschlossen
+        mitbestimmen und deine Interessen mit Engagement vertreten und zwar das ganze Jahr über und nicht nur
+        im Wahlkampf.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wide grid grid-3">
+      {werte.map((w) => <div class="tile"><h3 class="tile-title">{w.title}</h3><p class="muted">{w.text}</p></div>)}
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="vorstand">
+    <div class="wide">
+      <h2 id="vorstand">Vorstand</h2>
+      <div class="grid people">{vorstand.map((p) => <PersonCard person={p} />)}</div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="oeh">
+    <div class="wide">
+      <div class="intro">
+        <h2 id="oeh">Wo ÖH drauf steht, steckt AG drin</h2>
+        <p class="muted">
+          Dein Allround-Service in der ÖH Innsbruck: Wir setzen uns dafür ein, dass den Studierenden über den gesamten Verlauf des Studiums bestmöglicher
+          Service geboten wird. Seien es die Erstsemestrigentutorien, der ÖH-Mensabon, unsere
+          Fakultätsvertretungen oder unsere Beratungsstellen. Unsere AGents in der ÖH sorgen dafür, dass
+          niemand im Regen stehen bleibt und dass die Studierenden in allen Lebenslagen unterstützt werden.
+          Service – in deinem Interesse!
+        </p>
+      </div>
+      <div class="grid people">{oehVorsitz.map((p) => <PersonCard person={p} />)}</div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="fv">
+    <div class="wide">
+      <div class="intro">
+        <h2 id="fv">Deine AGents auf der Fakultät</h2>
+        <p class="muted">
+          Auf zahlreichen Fakultätsvertretungen arbeiten unsere AGents täglich und vertreten dich in den
+          verschiedensten Gremien. Sie arbeiten an Änderungen deines Curriculums mit und sind in die
+          Auswahlverfahren der Professoren miteinbezogen. Einer der wichtigsten Services der FV ist die
+          Beratung. Egal ob du Fragen zur Wohnungssuche, zur StEOP oder Prüfungsantritten hast, auf deiner
+          Fakultätsvertretung wirst du bestens beraten!
+        </p>
+      </div>
+      {
+        fakultaeten.map((g) => (
+          <div class="group">
+            <h3>{g.title}</h3>
+            <div class="grid people">{g.people.map((p) => <PersonCard person={p} />)}</div>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  <JoinCta />
+</Base>
+
+<style>
+  .people { grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr)); gap: 2rem 1rem; }
+  .intro { max-width: 780px; margin-bottom: 2rem; }
+  .group { margin-top: 3rem; }
+  .group h3 { margin-bottom: 1.1rem; }
+</style>

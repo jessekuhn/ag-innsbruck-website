@@ -1,0 +1,43 @@
+---
+import Bild from "./Bild.astro";
+import type { Person } from "../lib/cms";
+
+interface Props {
+  person: Person;
+}
+const { person } = Astro.props;
+const initials = person.name
+  .split(/\s+/)
+  .map((p) => p[0])
+  .slice(0, 2)
+  .join("");
+---
+
+<figure class="person">
+  {
+    person.bild ? (
+      <Bild bild={person.bild} alt={`Porträt von ${person.name}`} widths={[320, 480]} sizes="240px" class="photo" />
+    ) : (
+      <div class="photo initials" aria-hidden="true">{initials}</div>
+    )
+  }
+  <figcaption>
+    <strong>{person.name}</strong>
+    <span class="muted">{person.role}</span>
+  </figcaption>
+</figure>
+
+<style>
+  .person { margin: 0; }
+  .person :global(.photo) {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    object-position: top;
+    border-radius: var(--radius);
+    background: var(--peach);
+  }
+  .initials { display: grid; place-items: center; font-size: 3rem; font-weight: 800; letter-spacing: -0.04em; }
+  figcaption { padding-top: 0.75rem; display: grid; gap: 0.1rem; line-height: 1.35; }
+  strong { font-size: 1.1rem; }
+</style>

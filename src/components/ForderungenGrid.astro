@@ -1,0 +1,38 @@
+---
+import { forderungen } from "../data/forderungen";
+
+interface Props {
+  exclude?: string;
+  title?: string;
+}
+const { exclude, title = "Unsere Forderungen" } = Astro.props;
+const colors: Record<string, string> = {
+  "preis-werter-alltag": "tile-orange",
+  "wert-volles-studium": "tile-peach",
+};
+const list = forderungen.filter((f) => f.slug !== exclude);
+---
+
+<section class="section" aria-labelledby="forderungen-title">
+  <div class="wide">
+    <h2 id="forderungen-title">{title}</h2>
+    <div class="grid grid-3">
+      {
+        list.map((f) => {
+          const [first, ...rest] = f.title.split(" ");
+          return (
+            <a class:list={["tile tile-split forderung", colors[f.slug]]} href={`/forderungen/${f.slug}/`}>
+              <h3 class="tile-title">{first}<br />{rest.join(" ")}</h3>
+              <p>{f.points.map((p) => p.title.replace(/!$/, "")).join(", ")}</p>
+            </a>
+          );
+        })
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .forderung { min-height: 270px; }
+  .forderung h3 { font-size: clamp(1.8rem, 2.6vw, 2.4rem); line-height: 1.05; }
+</style>

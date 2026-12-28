@@ -1,0 +1,93 @@
+---
+import { nav, site } from "../config";
+import Icon from "./Icon.astro";
+import logo from "../assets/logo-orange.svg";
+
+const current = Astro.url.pathname;
+---
+
+<header class="site-header">
+  <div class="wide bar">
+    <a href="/" class="logo" aria-label="AG Innsbruck – Startseite">
+      <img src={logo.src} width="82" height="56" alt="" />
+    </a>
+
+    <nav class="nav" id="site-nav" aria-label="Hauptnavigation">
+      <ul>
+        {
+          nav.map((item) => (
+            <li>
+              <a href={item.href} aria-current={current.startsWith(item.href) ? "page" : undefined}>
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <a class="insta" href={site.instagram.url} target="_blank" rel="noopener" aria-label="AG Innsbruck auf Instagram">
+      <Icon name="instagram" size={26} />
+    </a>
+
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">
+      <span class="sr-only">Menü</span>
+      <span class="i-open"><Icon name="menu" size={28} /></span>
+      <span class="i-close"><Icon name="close" size={28} /></span>
+    </button>
+  </div>
+</header>
+
+<script>
+  const btn = document.querySelector<HTMLButtonElement>(".menu-btn");
+  const header = document.querySelector(".site-header");
+  const set = (open: boolean) => {
+    header?.classList.toggle("open", open);
+    btn?.setAttribute("aria-expanded", String(open));
+  };
+  btn?.addEventListener("click", () => set(!header?.classList.contains("open")));
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && header?.classList.contains("open")) {
+      set(false);
+      btn?.focus();
+    }
+  });
+</script>
+
+<style>
+  .site-header { position: sticky; top: 0; z-index: 50; background: var(--bg); }
+  .bar { display: flex; align-items: center; gap: 1rem; min-height: 84px; padding-inline: 0.75rem; }
+  .logo { margin-right: auto; }
+  .nav ul { display: flex; gap: 0.25rem 1.9rem; list-style: none; margin: 0; padding: 0; }
+  .nav a { display: block; padding: 0.7rem 0; text-decoration: none; font-weight: 600; font-size: 1rem; white-space: nowrap; }
+  .nav a:hover, .nav a[aria-current="page"] {
+    text-decoration: underline;
+    text-decoration-color: var(--orange);
+    text-decoration-thickness: 3px;
+    text-underline-offset: 7px;
+  }
+  .insta, .menu-btn { display: grid; place-items: center; width: 48px; height: 48px; }
+  .insta { margin-left: 0.75rem; }
+  .insta:hover { color: var(--orange-deep); }
+  .menu-btn { display: none; background: none; border: 0; padding: 0; color: inherit; cursor: pointer; }
+  .i-close, .open .i-open { display: none; }
+  .i-open, .open .i-close { display: grid; }
+
+  @media (max-width: 1000px) {
+    .menu-btn { display: grid; }
+    .insta { margin-left: 0; }
+    .nav {
+      display: none;
+      position: absolute;
+      inset: 100% 0 auto 0;
+      background: var(--bg);
+      border-bottom: 1px solid var(--line);
+      padding: 0 1.75rem 1.5rem;
+      max-height: calc(100dvh - 84px);
+      overflow-y: auto;
+    }
+    .open .nav { display: block; }
+    .nav ul { flex-direction: column; gap: 0; }
+    .nav a { padding: 0.75rem 0; font-size: 1.5rem; font-weight: 800; letter-spacing: -0.02em; }
+  }
+</style>

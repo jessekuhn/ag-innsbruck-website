@@ -1,0 +1,26 @@
+---
+/** Bild aus src/assets/ oder aus Strapi. Beide werden beim Build verkleinert und mit ausgeliefert. */
+import { Image } from "astro:assets";
+import type { Bild } from "../lib/cms";
+
+interface Props {
+  bild: Bild;
+  alt: string;
+  widths: number[];
+  sizes: string;
+  class?: string;
+  loading?: "eager" | "lazy";
+  fetchpriority?: "high";
+}
+const { bild, widths, ...rest } = Astro.props;
+const passend = widths.filter((w) => w < bild.width);
+if (passend.length < widths.length) passend.push(bild.width);
+---
+
+{
+  "remote" in bild ? (
+    <Image src={bild.src} width={bild.width} height={bild.height} widths={passend} {...rest} />
+  ) : (
+    <Image src={bild} widths={passend} {...rest} />
+  )
+}

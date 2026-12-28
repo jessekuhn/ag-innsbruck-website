@@ -1,0 +1,38 @@
+---
+import Base from "../../layouts/Base.astro";
+import ForderungenGrid from "../../components/ForderungenGrid.astro";
+import JoinCta from "../../components/JoinCta.astro";
+import { forderungen, type Forderung } from "../../data/forderungen";
+
+export function getStaticPaths() {
+  return forderungen.map((f) => ({ params: { slug: f.slug }, props: { f } }));
+}
+
+const { f } = Astro.props as { f: Forderung };
+---
+
+<Base title={f.title} description={f.intro}>
+  <section class="page-hero">
+    <div class="container">
+      <p class="lead">Unsere Forderung</p>
+      <h1>{f.title}</h1>
+      <p class="lead">{f.intro}</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wide grid grid-2">
+      {
+        f.points.map((p) => (
+          <div class="tile">
+            <h2 class="tile-title">{p.title}</h2>
+            {p.text.map((t) => <p>{t}</p>)}
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  <ForderungenGrid exclude={f.slug} title="Weitere Forderungen" />
+  <JoinCta />
+</Base>

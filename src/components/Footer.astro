@@ -1,0 +1,43 @@
+---
+import { nav, site } from "../config";
+import logo from "../assets/logo-white.svg";
+---
+
+<footer class="site-footer wide" id="kontakt">
+  <div class="cols">
+    <div>
+      <img src={logo.src} width="100" height="68" alt="AG Innsbruck" loading="lazy" />
+      <p>Deine Vertretung an der Universität Innsbruck. Unabhängig, ehrenamtlich, das ganze Jahr.</p>
+    </div>
+    <nav aria-label="Fußzeile">
+      <ul>
+        {nav.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
+      </ul>
+    </nav>
+    <div class="contact">
+      <p>Schreib uns auf Instagram oder per E-Mail:</p>
+      <p><a class="link" href={site.instagram.url} target="_blank" rel="noopener">@{site.instagram.handle}</a></p>
+      <p><a class="link" href={`mailto:${site.email}`}>{site.email}</a></p>
+    </div>
+  </div>
+  <p class="bottom">
+    <span>© {new Date().getFullYear()} {site.name}</span>
+    <a href="/impressum/">Impressum</a>
+    <a href="/datenschutzerklaerung/">Datenschutzerklärung</a>
+  </p>
+</footer>
+
+<style>
+  .site-footer { background: var(--ink); color: #fff; border-radius: var(--radius); padding: clamp(1.75rem, 4vw, 3.5rem); margin-block: 1rem; }
+  .cols { display: grid; gap: 2.5rem clamp(2rem, 6vw, 6rem); grid-template-columns: 1.1fr 1fr 1.2fr; }
+  .cols p { margin: 1.25rem 0 0; max-width: 30em; }
+  .contact p:first-child { margin-top: 0; }
+  ul { list-style: none; margin: 0; padding: 0; columns: 2; }
+  ul a { display: inline-block; padding: 0.45rem 0; text-decoration: none; }
+  ul a:hover, .bottom a:hover { text-decoration: underline; }
+  a:focus-visible { outline-color: var(--orange); }
+  .link { overflow-wrap: anywhere; }
+  .bottom { display: flex; flex-wrap: wrap; gap: 0.5rem 1.75rem; margin: 2.75rem 0 0; font-size: 0.95rem; color: #d0cecc; }
+  .bottom a { text-decoration: none; }
+  @media (max-width: 860px) { .cols { grid-template-columns: 1fr; } }
+</style>

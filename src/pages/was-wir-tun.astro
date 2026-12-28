@@ -1,0 +1,108 @@
+---
+import Base from "../layouts/Base.astro";
+import JoinCta from "../components/JoinCta.astro";
+
+const bereiche = [
+  {
+    title: "Gremienarbeit",
+    text: "Als gewählte Studien- und Fakultätsvertreter sind wir unter anderem an Curriculumsänderungen, Anstellungen neuer Professoren und der grundlegenden Ausrichtung der Universität beteiligt.",
+  },
+  {
+    title: "Events",
+    text: "Studium ist nicht nur in der Uni. Wir organisieren und führen inhaltliche Veranstaltungen durch und schmeißen nicht nur am Campus die besten Unipartys.",
+  },
+  {
+    title: "Vertretung",
+    text: "Von einer kompetenten Beratung in unseren Vertretungsbüros, über die Ausführung des Services bis hin zum Vorsitz engagieren wir uns täglich, um den Studierenden den Alltag zu erleichtern.",
+  },
+  {
+    title: "Uni-Leben",
+    text: "Jedes Semester eine Überraschung: unser AG-Gutscheinheft ist prall gefüllt mit Rabatten und Angeboten in und um Innsbruck. Ein Muss für alle Studierende!",
+  },
+];
+
+const erfolge = [
+  {
+    title: "ÖH Academy",
+    text: "Mit der ÖH Academy haben wir ein sportliches und innovatives Angebot für Studierende geschafft und das Beste daran ist: es kostet dich nichts. Durch die ÖH Academy holen sich jedes Semester über 1.500 Studierende kostenlos nützliche Kompetenzen für und rund um das Studium ab. Außerdem ist unser Sportangebot die perfekte Möglichkeit, um neue Freunde kennenzulernen. Dieses Projekt wurde von uns geschaffen, die neue ÖH hat das Kursangebot aber zugunsten ihrer eigenen politischen Ideen eingestampft. Das spiegelt sich leider auch in der Beliebtheit der ÖH Academy wieder.",
+  },
+  {
+    title: "Beibehaltung des 5. Prüfungsantrittes",
+    text: "Im Jahr 2011 haben wir den 5. Prüfungsantritt eingeführt und 2018 haben wir ihn entgegen des Strebens des Rektorats erfolgreich verteidigt. Dieses Bestreben kommt leider immer wieder – trotz der Einführung des „Härtefallantrittes“!",
+  },
+  {
+    title: "Ausbau der Psychologischen Studierendenberatung",
+    text: "Leistungsdruck, Prüfungsangst oder gar Depressionen können durch die gehemmte Leistungsfähigkeit zu einer längeren Studiendauer führen, Studierende dürfen hier nicht im Regen stehen gelassen werden!",
+  },
+  {
+    title: "Erster Antritt der Ergänzungsprüfungen gratis",
+    text: "An der Uni Innsbruck braucht man in über 25 Studiengängen das kleine Latinum. Wir haben erreicht, dass der 1. Antritt kostenlos ist.",
+  },
+  {
+    title: "3. Prüfungstermin bleibt",
+    text: "In der Novelle des Universitätsgesetzes war eine Reduktion der Prüfungsantritte vorgesehen. Wir haben klar gesagt: das geht nicht! Man kann von uns Studierenden nicht verlangen mehr Leistung zu erbringen, uns aber gleichzeitig weniger Antritte hierfür anbieten. Durch den Einsatz der AG konnte eine Beibehaltung des 3. Termins erreicht werden!",
+  },
+  {
+    title: "Erlass der Studiengebühren für Berufstätige",
+    text: "Studierende, die für die Finanzierung ihres Studiums arbeiten gehen, dürfen nicht noch durch Studiengebühren bestraft werden, nach harten Verhandlungen konnten wir diese wichtige Forderung erfolgreich umsetzen.",
+  },
+  {
+    title: "Uni-App",
+    text: "Die Uni musste ins 21. Jahrhundert gebracht werden und hierzu war eine Uni App unerlässlich. 2019 konnte durch unseren unermüdlichen Einsatz endlich eine offizielle App der Uni Innsbruck erreicht werden. Von News-Updates, Kalendersynchronisation, Prüfungsergebnisse, digitaler Uni-Wegweiser und Mensaspeiseplan, hält die App viele spannende Features zur Erleichterung unseres Uni-Alltages bereit! Wir arbeiten hier auch natürlich laufend an Verbesserungen.",
+  },
+  {
+    title: "Semesterticket Tirol 206,40 €",
+    text: "Um 206,40 Euro mit Bus, Bahn und Tram durch ganz Tirol und die Kernzone Innsbruck! Nun ist die Anpassung der Altersgrenze unser nächstes Ziel – Studieren ist für alle da. Öffis müssen das auch sein.",
+  },
+  {
+    title: "Gratis Office 365 für alle Studierende",
+    text: "Word, Excel und PowerPoint dürfen in der heutigen Zeit kein Luxus für die Studierenden sein.",
+  },
+];
+---
+
+<Base title="Was wir tun" description="Gremienarbeit, Events, Vertretung und Uni-Leben – und was die AktionsGemeinschaft für Studierende in Innsbruck erreicht hat.">
+  <section class="page-hero">
+    <div class="container">
+      <h1>Was wir tun</h1>
+      <p class="lead">Vom Hörsaal bis zur Uniparty: So setzen wir uns jeden Tag für dich ein.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wide grid grid-4">
+      {bereiche.map((b) => <div class="tile"><h3 class="tile-title">{b.title}</h3><p class="muted">{b.text}</p></div>)}
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="erfolge">
+    <div class="wide">
+      <h2 id="erfolge">Unsere Erfolge</h2>
+      <ul class="erfolge">
+        {
+          erfolge.map((e) => (
+            <li class="tile">
+              <h3 class="tile-title">{e.title}</h3>
+              <p>{e.text}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <JoinCta />
+</Base>
+
+<style>
+  .erfolge { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--gap); grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  /* Neun Erfolge + drei doppelt breite Kacheln = vier volle Reihen */
+  .erfolge li:nth-child(1), .erfolge li:nth-child(4), .erfolge li:nth-child(8) { grid-column: span 2; }
+  .erfolge li:nth-child(1) { background: var(--ink); color: #fff; }
+  .erfolge li:nth-child(4) { background: var(--peach); }
+  .erfolge li:nth-child(8) { background: var(--orange); }
+  @media (max-width: 960px) {
+    .erfolge { grid-template-columns: minmax(0, 1fr); }
+    .erfolge li:nth-child(n) { grid-column: auto; }
+  }
+</style>

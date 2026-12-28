@@ -1,0 +1,25 @@
+---
+import Base from "../layouts/Base.astro";
+import NewsCards from "../components/NewsCards.astro";
+import { getBeitraege } from "../lib/cms";
+import { site } from "../config";
+
+const posts = await getBeitraege();
+---
+
+<Base title="Aktuelles" description="Beiträge, Positionen und Kriterienkataloge der AktionsGemeinschaft Innsbruck.">
+  <section class="page-hero">
+    <div class="container">
+      <h1>Aktuelles</h1>
+      <p class="lead">
+        Unsere Positionen und Beiträge. Die neuesten Infos zu Events und Aktionen findest du auf{" "}
+        <a href={site.instagram.url} target="_blank" rel="noopener" class="link">Instagram</a>.
+      </p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="wide">
+      <NewsCards posts={posts} />
+    </div>
+  </section>
+</Base>

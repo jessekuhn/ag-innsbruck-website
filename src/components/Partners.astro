@@ -1,0 +1,56 @@
+---
+/** Partnerlogos aus Strapi (Sammlung „Partner“). Mit `platzhalter` erscheinen leere Felder, solange es keine gibt. */
+import Bild from "./Bild.astro";
+import { getPartner } from "../lib/cms";
+
+interface Props {
+  title?: string;
+  nurHeft?: boolean;
+  platzhalter?: boolean;
+}
+const { title = "Unsere Partner", nurHeft = false, platzhalter = false } = Astro.props;
+const list = (await getPartner()).filter((p) => !nurHeft || p.imHeft);
+const leer = list.length === 0 && platzhalter;
+---
+
+{
+  (list.length > 0 || leer) && (
+    <section class="section" id="partner" aria-labelledby="partner-title">
+      <div class="wide">
+        <h2 id="partner-title">{title}</h2>
+        <ul class:list={{ gross: nurHeft }}>
+          {leer && Array.from({ length: 8 }, () => <li><span class="logo muted">[PARTNERLOGO]</span></li>)}
+          {list.map((p) => {
+            const Tag = p.url ? "a" : "div";
+            return (
+              <li>
+                <Tag class="inner" {...(p.url ? { href: p.url, target: "_blank", rel: "noopener" } : {})}>
+                  <span class="logo">
+                    {p.logo ? (
+                      <Bild bild={p.logo} alt={p.name} widths={[240, 480]} sizes="240px" />
+                    ) : (
+                      <strong>{p.name}</strong>
+                    )}
+                  </span>
+                  {nurHeft && p.aktion && <span class="aktion">{p.aktion}</span>}
+                </Tag>
+              </li>
+            );
+          })}
+        </ul>
+      </div>
+    </section>
+  )
+}
+
+<style>
+  ul { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--gap); grid-template-columns: repeat(auto-fill, minmax(min(100%, 180px), 1fr)); }
+  ul.gross { grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); }
+  li { border: 1px solid var(--line); border-radius: var(--radius); }
+  .inner { display: block; height: 100%; text-decoration: none; }
+  a.inner:hover { text-decoration: underline; }
+  .logo { display: grid; place-items: center; height: 104px; padding: 1.25rem; text-align: center; }
+  .gross .logo { height: 160px; padding: 1.75rem; }
+  .logo :global(img) { max-height: 100%; max-width: 100%; width: auto; height: auto; min-height: 0; object-fit: contain; }
+  .aktion { display: block; padding: 0 1.25rem 1.25rem; text-align: center; font-weight: 600; }
+</style>

@@ -1,0 +1,137 @@
+/* AG Innsbruck – Website. Design „Mosaik“: weiße Seite, gerundete Kacheln in CI-Farben (CI-AG_okt26.pdf). */
+:root {
+  --orange: #ef7b1f;
+  --orange-hover: #f48d3b;
+  --orange-deep: #b4530a; /* kleiner oranger Text auf Weiß (Kontrast 5:1) */
+  --peach: #ffd9b8;
+  --ink: #1d1d1d; /* Text, auch auf Orange – Weiß auf Orange ist zu schwach */
+  --bg: #fff;
+  --surface: #f1f0ef;
+  --line: #d5d3d1;
+  --muted: #55524f;
+  --radius: 20px;
+  --radius-s: 10px;
+  --gap: 1rem;
+  --max: 1200px;
+  --wide: 1560px;
+  --font: "Montserrat Variable", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color-scheme: light;
+}
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; scroll-padding-top: 96px; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}
+
+img { max-width: 100%; height: auto; display: block; }
+a { color: inherit; }
+a:focus-visible, button:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+
+h1, h2, h3 { line-height: 1.1; letter-spacing: -0.025em; margin: 0 0 0.5em; font-weight: 800; text-wrap: balance; }
+h1 { font-size: clamp(2.3rem, 4.8vw, 3.9rem); line-height: 1.02; letter-spacing: -0.035em; }
+h2 { font-size: clamp(1.75rem, 3.2vw, 2.6rem); }
+h3 { font-size: 1.3rem; line-height: 1.2; }
+p { margin: 0 0 1em; }
+
+/* Breiten: .wide = Kachelraster, .container = Inhalt, .narrow = Lesetext */
+.wide { width: min(100% - 2rem, var(--wide)); margin-inline: auto; }
+.container { width: min(100% - 3rem, var(--max)); margin-inline: auto; }
+.narrow { width: min(100% - 3rem, 760px); margin-inline: auto; }
+.section { padding-block: clamp(2.75rem, 6vw, 5rem); }
+.section + .section { padding-top: 0; }
+.muted { color: var(--muted); }
+.lead { font-size: 1.2rem; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.skip { position: absolute; left: -999px; top: 0.5rem; background: var(--ink); color: #fff; padding: 0.6rem 1rem; border-radius: 8px; z-index: 100; font-weight: 700; }
+.skip:focus { left: 0.5rem; }
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-height: 48px;
+  padding: 0.75rem 1.5rem;
+  border-radius: var(--radius-s);
+  font-weight: 700;
+  font-size: 1rem;
+  line-height: 1.2;
+  text-decoration: none;
+  border: 2px solid transparent;
+  transition: background 0.15s, color 0.15s;
+}
+.btn-primary { background: var(--ink); color: #fff; }
+.btn-primary:hover { background: #000; }
+.btn-ghost { border-color: var(--ink); color: var(--ink); }
+.btn-ghost:hover { background: var(--ink); color: #fff; }
+.btn svg { width: 1.2em; height: 1.2em; flex: none; }
+.btn-row { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.5rem; }
+
+.link {
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-color: var(--orange);
+  text-decoration-thickness: 3px;
+  text-underline-offset: 5px;
+}
+.link:hover { text-decoration-color: currentColor; }
+
+/* Kacheln */
+.grid { display: grid; gap: var(--gap); }
+.grid-2 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); }
+.grid-3 { grid-template-columns: repeat(auto-fit, minmax(min(100%, max(300px, 30%)), 1fr)); }
+.grid-4 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); }
+
+.tile { background: var(--surface); border-radius: var(--radius); padding: clamp(1.4rem, 2vw, 1.9rem); }
+.tile > :last-child { margin-bottom: 0; }
+.tile-orange { background: var(--orange); }
+.tile-peach { background: var(--peach); }
+.tile-dark { background: var(--ink); color: #fff; }
+.tile-dark a:focus-visible, a.tile-dark:focus-visible { outline-color: var(--orange); }
+/* Titel oben, Text unten */
+.tile-split { display: flex; flex-direction: column; justify-content: space-between; gap: 1.75rem; }
+.tile-split > * { margin: 0; }
+a.tile { text-decoration: none; }
+a.tile:hover .tile-title, a.tile:hover .tile-more { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 5px; }
+.tile-title { font-size: 1.65rem; line-height: 1.12; font-weight: 800; letter-spacing: -0.025em; }
+
+.section-head { display: flex; align-items: baseline; justify-content: space-between; gap: 0.75rem 2rem; flex-wrap: wrap; margin-bottom: 1.5rem; }
+.section-head h2 { margin: 0; }
+
+/* Seitenkopf der Unterseiten: eine große Kachel */
+.page-hero {
+  width: min(100% - 2rem, var(--wide));
+  margin-inline: auto;
+  background: var(--orange);
+  border-radius: var(--radius);
+  padding-block: clamp(2.5rem, 6vw, 5rem);
+}
+.page-hero.quiet { background: var(--surface); }
+.page-hero.quiet h1 { hyphens: auto; overflow-wrap: break-word; }
+.page-hero h1 { margin-bottom: 0.35em; }
+.page-hero h1:last-child { margin-bottom: 0; }
+.page-hero .lead { max-width: 46em; margin: 0; font-weight: 500; }
+.page-hero:not(.quiet) .link { text-decoration-color: currentColor; }
+
+/* Fließtext (Markdown, Rechtliches) */
+.prose { font-size: 1.075rem; line-height: 1.7; overflow-wrap: break-word; }
+.prose h2 { font-size: 1.65rem; margin-top: 1.8em; }
+.prose > h2:first-child { margin-top: 0; }
+.prose h3 { margin-top: 1.6em; }
+.prose a { text-decoration-color: var(--orange); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+.prose ul { padding-left: 1.2em; }
+.prose li { margin-bottom: 0.4em; }
+.prose li::marker { color: var(--orange); }
+.prose blockquote { margin: 1.75em 0; padding: 1.4rem 1.6rem; background: var(--peach); border-radius: var(--radius); font-weight: 600; }
+.prose blockquote > :last-child { margin: 0; }

@@ -1,0 +1,43 @@
+---
+/**
+ * „Sei dabei!“ – ersetzt das alte WordPress-Mitgliedsformular.
+ * Statt Formular (Server, Datenschutz) öffnet es eine vorbereitete E-Mail oder Instagram.
+ */
+import { site } from "../config";
+import Icon from "./Icon.astro";
+import Bild from "./Bild.astro";
+import { getFotos } from "../lib/cms";
+
+const photo = (await getFotos()).mitmachen;
+const subject = encodeURIComponent("Ich möchte bei der AG mitmachen");
+const body = encodeURIComponent(
+  "Hallo AG Innsbruck,\n\nich möchte euch unterstützen / aktives Mitglied werden.\n\nName:\nStudium:\nTelefon (optional):\n\nLiebe Grüße",
+);
+---
+
+<section class="wide join" id="mitmachen" aria-labelledby="join-title">
+  <Bild bild={photo} alt="Mitglieder der AG jubeln vor der Universität" widths={[480, 800, 1200]} sizes="(max-width: 860px) 100vw, 50vw" />
+  <div class="content">
+    <h2 id="join-title">Komm dazu!</h2>
+    <p class="lead">
+      Du möchtest mit anpacken, aktiv den Alltag für alle Studierenden verbessern und gleichzeitig
+      Teil des größten Freundeskreises in Innsbruck werden? Dann melde dich bei uns!
+    </p>
+    <div class="btn-row">
+      <a class="btn btn-primary" href={`mailto:${site.email}?subject=${subject}&body=${body}`}>
+        <Icon name="mail" /> Jetzt mitmachen
+      </a>
+      <a class="btn btn-ghost" href={site.instagram.url} target="_blank" rel="noopener">
+        <Icon name="instagram" /> Auf Instagram schreiben
+      </a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .join { display: grid; grid-template-columns: 1fr 1fr; background: var(--orange); border-radius: var(--radius); overflow: hidden; }
+  .join :global(img) { width: 100%; height: 100%; min-height: 260px; object-fit: cover; }
+  .content { padding: clamp(1.75rem, 4vw, 4rem); align-self: center; }
+  h2 { font-size: clamp(2.2rem, 4.4vw, 3.6rem); }
+  @media (max-width: 860px) { .join { grid-template-columns: 1fr; } }
+</style>

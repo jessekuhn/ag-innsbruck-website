@@ -1,0 +1,127 @@
+---
+import Base from "../layouts/Base.astro";
+import Partners from "../components/Partners.astro";
+import PersonCard from "../components/PersonCard.astro";
+import Icon from "../components/Icon.astro";
+import { site } from "../config";
+import Bild from "../components/Bild.astro";
+import { getFotos, getTeam, getZahlen } from "../lib/cms";
+
+const fotos = await getFotos();
+const zahlen = await getZahlen();
+const { sponsoring } = await getTeam();
+
+const mail = `mailto:${site.sponsoringEmail}?subject=${encodeURIComponent("Kooperation mit der AG Innsbruck")}`;
+const formate = [
+  {
+    title: "Gutscheinheft",
+    img: fotos.gutscheinheft,
+    href: "/gutscheinheft/",
+    more: "Heft und Partner ansehen",
+    text: "Prozente, 1+1, Stempelkarten oder jede andere Aktion: Ihr Inserat lockt Studierende in Ihre Filiale oder Ihren Online-Shop. Das Heft erscheint jedes Semester.",
+  },
+  {
+    title: "Goodie-Bags",
+    img: fotos.goodieBags,
+    text: "Säfte, Süßigkeiten, Kostproben: Ihr Produkt landet direkt in den Händen der Studierenden.",
+  },
+  {
+    title: "Events und Stände",
+    img: fotos.events,
+    text: "Von der Uniparty bis zum Glühweinstand: Werden Sie dort sichtbar, wo sich Studierende treffen.",
+  },
+];
+---
+
+<Base title="Kooperation" description="Erreichen Sie Studierende in Innsbruck: Kooperationen mit der AktionsGemeinschaft, vom Inserat im AG-Gutscheinheft bis zum Goodie-Bag.">
+  <section class="wide hero">
+    <div class="claim">
+      <h1>Erreichen Sie Studierende dort, wo sie sind.</h1>
+      <div>
+        <p class="lead">
+          Die AktionsGemeinschaft ist die größte unabhängige und selbstständige Studierendengruppe an der Uni
+          Innsbruck. Wir bringen Ihr Marketing gezielt an den Campus.
+        </p>
+        <a class="btn btn-primary" href={mail}><Icon name="mail" /> Unverbindlich anfragen</a>
+      </div>
+    </div>
+    <Bild bild={fotos.kooperation} alt="Das Team der AG Innsbruck am Campus" widths={[640, 1000, 1500]} sizes="(max-width: 900px) 100vw, 60vw" loading="eager" fetchpriority="high" />
+  </section>
+
+  <section class="section" aria-labelledby="formate">
+    <div class="wide">
+      <h2 id="formate">So können wir zusammenarbeiten</h2>
+      <div class="grid grid-3">
+        {
+          formate.map((f) => (
+            <div class:list={["format", f.href && "verlinkt"]}>
+              <Bild bild={f.img} alt="" widths={[480, 800]} sizes="(max-width: 700px) 100vw, 33vw" />
+              <div>
+                <h3 class="tile-title">{f.title}</h3>
+                <p>{f.text}</p>
+                {f.href && <a class="link more" href={f.href}>{f.more}</a>}
+              </div>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="wide info">
+    <a class="tile tile-dark tile-split" href={site.instagram.url} target="_blank" rel="noopener">
+      <strong class="value">{zahlen.follower}</strong>
+      <p>Follower auf Instagram</p>
+    </a>
+    <a class="tile tile-orange tile-split" href="/gutscheinheft/">
+      <strong class="value">{zahlen.auflage}</strong>
+      <p>Gutscheinhefte pro Semester</p>
+    </a>
+    <blockquote class="tile tile-peach">
+      <p>
+        „Für uns ist es wichtig, dass Studierende von den zahlreichen Möglichkeiten erfahren. Sei es ein Produkt
+        oder eine Vorstellung von Ihrem Unternehmen, Studierende wollen auch von Ihnen wissen.“
+      </p>
+    </blockquote>
+  </section>
+
+  <Partners />
+
+  <section class="wide contact" aria-labelledby="kontakt-title">
+    {sponsoring && <div class="person"><PersonCard person={sponsoring} /></div>}
+    <div>
+      <h2 id="kontakt-title">Reden wir über Ihre Idee.</h2>
+      <p class="lead">Schreiben Sie uns kurz, was Sie vorhaben. Wir melden uns mit passenden Möglichkeiten.</p>
+      <a class="btn btn-primary" href={mail}><Icon name="mail" /> {site.sponsoringEmail}</a>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .hero { display: grid; grid-template-columns: 1fr 1.35fr; min-height: min(560px, 74vh); background: var(--orange); border-radius: var(--radius); overflow: hidden; }
+  .hero :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  .claim { padding: clamp(1.75rem, 3.2vw, 3rem); display: flex; flex-direction: column; justify-content: space-between; gap: 2.5rem; }
+  .claim h1 { margin: 0; font-size: clamp(2.3rem, 3.9vw, 3.7rem); }
+
+  .format { background: var(--surface); border-radius: var(--radius); overflow: hidden; }
+  .format :global(img) { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; object-position: 50% 62%; }
+  .format div { padding: 1.5rem 1.6rem 1.75rem; }
+  .format p { margin: 0; }
+  .more { display: inline-block; margin-top: 1rem; }
+  /* Ganze Kachel anklickbar */
+  .verlinkt { position: relative; }
+  .verlinkt .more::after { content: ""; position: absolute; inset: 0; border-radius: var(--radius); }
+
+  .info { display: grid; gap: var(--gap); grid-template-columns: 1fr 1fr 2fr; }
+  .value { font-size: clamp(2.2rem, 3.3vw, 3.3rem); line-height: 1; font-weight: 800; letter-spacing: -0.04em; }
+  .tile-dark .value { color: var(--orange); }
+  blockquote { margin: 0; font-size: clamp(1.15rem, 1.6vw, 1.45rem); font-weight: 600; line-height: 1.45; }
+  @media (max-width: 1000px) { .info { grid-template-columns: 1fr 1fr; } blockquote { grid-column: span 2; } }
+  @media (max-width: 560px) { .info { grid-template-columns: 1fr; } blockquote { grid-column: auto; } }
+
+  .contact { margin-top: var(--gap); background: var(--surface); border-radius: var(--radius); padding: clamp(1.5rem, 4vw, 3.5rem); display: grid; grid-template-columns: 240px 1fr; gap: clamp(1.75rem, 5vw, 5rem); align-items: center; }
+  .contact h2 { font-size: clamp(2rem, 4vw, 3.4rem); }
+  .contact .btn { overflow-wrap: anywhere; }
+  @media (max-width: 900px) { .hero { grid-template-columns: 1fr; min-height: 0; } }
+  @media (max-width: 700px) { .contact { grid-template-columns: 1fr; } .person { max-width: 220px; } }
+</style>

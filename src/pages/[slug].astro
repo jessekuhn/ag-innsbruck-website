@@ -1,0 +1,49 @@
+---
+/** Einzelner Beitrag aus „Aktuelles“ – Adresse wie auf der alten Website: /<slug>/ */
+import Base from "../layouts/Base.astro";
+import Bild from "../components/Bild.astro";
+import JoinCta from "../components/JoinCta.astro";
+import { getBeitraege } from "../lib/cms";
+
+export async function getStaticPaths() {
+  const posts = await getBeitraege();
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
+}
+
+const { post } = Astro.props;
+const fmt = new Intl.DateTimeFormat("de-AT", { day: "numeric", month: "long", year: "numeric" });
+---
+
+<Base title={post.title} description={post.excerpt}>
+  <article>
+    <header class="page-hero quiet">
+      <div class="narrow">
+        <a class="link back" href="/aktuelles/">Alle Beiträge</a>
+        <h1 class="title">{post.title}</h1>
+        <time class="muted" datetime={post.date.toISOString().slice(0, 10)}>{fmt.format(post.date)}</time>
+      </div>
+    </header>
+    <div class="section">
+      <div class="narrow">
+        {
+          post.image && (
+            <figure class="cover">
+              <Bild bild={post.image} alt={post.imageAlt} widths={[760, 1400]} sizes="(max-width: 800px) 100vw, 760px" />
+              {post.imageAlt && <figcaption class="muted">{post.imageAlt}</figcaption>}
+            </figure>
+          )
+        }
+        <div class="prose" set:html={post.html} />
+      </div>
+    </div>
+  </article>
+  <JoinCta />
+</Base>
+
+<style>
+  .back { display: inline-block; margin-bottom: 1.25rem; }
+  .title { font-size: clamp(1.9rem, 4.5vw, 3rem); }
+  .cover { margin: 0 0 2.5rem; }
+  .cover :global(img) { border-radius: var(--radius); width: 100%; }
+  figcaption { font-size: 0.95rem; margin-top: 0.6rem; }
+</style>

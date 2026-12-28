@@ -1,0 +1,69 @@
+---
+import Base from "../layouts/Base.astro";
+import JoinCta from "../components/JoinCta.astro";
+import Icon from "../components/Icon.astro";
+import { site } from "../config";
+import Bild from "../components/Bild.astro";
+import { getEinsMalEins, getFotos } from "../lib/cms";
+
+const photo = (await getFotos()).studienstart;
+const guide = await getEinsMalEins();
+---
+
+<Base title={site.einsMalEins.title} description="Das Innsbruck 1×1 der AG: alle Infos und Tipps für deinen Studienstart an der Uni Innsbruck als PDF.">
+  <section class="page-hero">
+    <div class="container">
+      <h1>{site.einsMalEins.title}</h1>
+      <p class="lead">Top vorbereitet ins 1. Semester: alle Infos zum Studienstart in einem Dokument.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container layout">
+      <div class="prose">
+        <p>
+          So wie wir vor einigen Jahren, stehst nun Du am Beginn Deines Studiums an der Uni Innsbruck. Ein
+          neuer Lebensabschnitt beginnt. Damit Du den Start in diese Ära so gut wie möglich meistern wirst,
+          haben wir uns überlegt, wie wir Dir bestmöglich zur Seite stehen können.
+        </p>
+        <p>
+          So haben wir uns zurückversetzt an den Beginn unseres Studiums und sind in uns gegangen, welche
+          Informationen wir gerne früher gehabt und welche Tipps wir gerne früher bekommen hätten. Genau diese
+          Fragen wollen wir Dir mithilfe dieses {site.einsMalEins.title} beantworten.
+        </p>
+        <p>
+          So wünschen wir Dir einen erfolgreichen und angenehmen Start in Dein Studium! Genieße die Zeit! Du
+          kannst Dich natürlich auch bei sämtlichen sonstigen Fragen und Problemen bei uns melden.
+        </p>
+        <p>Und eines können wir Dir bereits jetzt versprechen:</p>
+        <p class="promise">Wir lassen Dich nicht im Regen stehen!</p>
+        <p>Eure AktionsGemeinschaft Innsbruck</p>
+      </div>
+
+      <aside class="download tile">
+        <Bild bild={photo} alt="" widths={[480]} sizes="380px" class="img" />
+        <h2>Jetzt herunterladen</h2>
+        <p class="muted">Unser {site.einsMalEins.title} als PDF-Dokument: alle Infos zum Studienstart.</p>
+        <a class="btn btn-primary" href={guide.pdf} target="_blank" rel="noopener">
+          <Icon name="download" /> PDF öffnen
+        </a>
+        <p class="meta muted">{guide.sizeLabel}</p>
+      </aside>
+    </div>
+  </section>
+
+  <JoinCta />
+</Base>
+
+<style>
+  .layout { display: grid; grid-template-columns: 1.4fr 1fr; gap: clamp(2rem, 5vw, 4rem); align-items: start; }
+  .promise { font-size: 1.7rem; font-weight: 800; letter-spacing: -0.02em; line-height: 1.2; }
+  .download { position: sticky; top: 100px; }
+  .download h2 { font-size: 1.4rem; }
+  .download :global(.img) { border-radius: var(--radius-s); margin-bottom: 1.25rem; aspect-ratio: 16 / 10; object-fit: cover; width: 100%; }
+  .meta { font-size: 0.95rem; margin: 0.75rem 0 0; }
+  @media (max-width: 860px) {
+    .layout { grid-template-columns: 1fr; }
+    .download { position: static; order: -1; }
+  }
+</style>

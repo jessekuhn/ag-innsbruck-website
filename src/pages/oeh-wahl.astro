@@ -1,0 +1,72 @@
+---
+import { Image } from "astro:assets";
+import Base from "../layouts/Base.astro";
+import Countdown from "../components/Countdown.astro";
+import ForderungenGrid from "../components/ForderungenGrid.astro";
+import NewsCards from "../components/NewsCards.astro";
+import { getBeitraege } from "../lib/cms";
+import { site } from "../config";
+import kreuz from "../assets/photos/ag-kreuz.png";
+
+const posts = (await getBeitraege()).slice(0, 3);
+const { year, label, longLabel } = site.election;
+---
+
+<Base title={`ÖH-Wahl ${year}`} description={`Die ÖH-Wahlen ${year} finden von ${longLabel} statt. Alles zu StV, UV und BV – und warum deine Stimme für die AG zählt.`}>
+  <section class="page-hero">
+    <div class="container">
+      <p class="lead">ÖH-Wahl {year}</p>
+      <h1 class="date">{label}</h1>
+      <p class="lead">Einfach studieren, um den Rest kümmern wir uns. <Countdown /></p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container layout">
+      <div class="prose">
+        <h2>ÖH-Wahlen {year}</h2>
+        <p>
+          Alle zwei Jahre finden die ÖH-Wahlen statt, bei welchen du die Möglichkeit hast, Deine Vertretung
+          für die nächsten zwei Jahre zu wählen. <strong>Die nächsten Wahlen sind von {longLabel}.</strong>
+        </p>
+        <p>
+          Du kannst auf den Stimmzetteln deine Studienvertretung (StV), die Universitätsvertretung (UV) und
+          die Bundesvertretung (BV) wählen. Die StV ist deine Vertretung in deinem Studiengang, die UV ist
+          deine ÖH vor Ort in Innsbruck und die BV deine bundesweite Vertretung in Österreich. Die UV und BV
+          wird nach Listen gewählt (z.B. AG, …) und Deine Studienvertretungen werden direkt nach Personen
+          gewählt.
+        </p>
+        <Image src={kreuz} alt="Kreuz bei AG auf dem Stimmzettel" class="kreuz" />
+      </div>
+
+      <div class="ballot">
+        <div class="tile"><span class="tag">StV</span><h3>Studienvertretung</h3><p class="muted">Deine Vertretung in deinem Studiengang – direkt nach Personen gewählt.</p></div>
+        <div class="tile"><span class="tag">UV</span><h3>Universitätsvertretung</h3><p class="muted">Deine ÖH vor Ort in Innsbruck – nach Listen gewählt.</p></div>
+        <div class="tile"><span class="tag">BV</span><h3>Bundesvertretung</h3><p class="muted">Deine bundesweite Vertretung in Österreich – nach Listen gewählt.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <ForderungenGrid />
+
+  <section class="section">
+    <div class="wide">
+      <div class="section-head">
+        <h2>Aktuelles zur ÖH-Wahl</h2>
+        <a class="link" href={site.instagram.url} target="_blank" rel="noopener">Neuigkeiten auf Instagram</a>
+      </div>
+      <NewsCards posts={posts} />
+    </div>
+  </section>
+</Base>
+
+<style>
+  .date { font-size: clamp(2.7rem, 8.6vw, 7.5rem); line-height: 0.95; margin: 0.12em 0 0.22em; }
+  .layout { display: grid; grid-template-columns: 1.3fr 1fr; gap: clamp(2rem, 5vw, 4rem); align-items: start; }
+  .prose h2 { margin-top: 0; }
+  .kreuz { max-width: 240px; margin-top: 1.5rem; background: #fff; border-radius: var(--radius-s); }
+  .ballot { display: grid; gap: 1rem; }
+  .tag { display: block; font-size: 2.2rem; line-height: 1; font-weight: 800; letter-spacing: -0.04em; color: var(--orange-deep); margin-bottom: 0.7rem; }
+  .tile h3 { margin-bottom: 0.3rem; }
+  @media (max-width: 860px) { .layout { grid-template-columns: 1fr; } }
+</style>

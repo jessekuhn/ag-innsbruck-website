@@ -1,0 +1,23 @@
+---
+/** Tage bis zur ÖH-Wahl. Ohne JavaScript bleibt nur das Datum sichtbar. */
+import { site } from "../config";
+const { start, end } = site.election;
+---
+
+<span class="countdown" data-start={start} data-end={end} hidden></span>
+
+<script>
+  document.querySelectorAll<HTMLElement>(".countdown").forEach((el) => {
+    const start = new Date(el.dataset.start!).getTime();
+    const end = new Date(el.dataset.end!).getTime();
+    const now = Date.now();
+    if (now > end) return;
+    const days = Math.ceil((start - now) / 86_400_000);
+    el.textContent = now >= start ? "Jetzt wählen gehen!" : days === 1 ? "Noch 1 Tag" : `Noch ${days} Tage`;
+    el.hidden = false;
+  });
+</script>
+
+<style>
+  .countdown { font-weight: 700; white-space: nowrap; }
+</style>
