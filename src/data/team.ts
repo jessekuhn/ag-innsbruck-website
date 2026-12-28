@@ -26,7 +26,7 @@ export const fakultaeten: Group[] = [
   {
     title: "FV SoWi",
     people: [
-      { name: "Hannah Wiedemann", role: "Vorsitzende" },
+      { name: "Hannah Wiedemann", role: "Vorsitzende", photo: "wiedemann" },
       { name: "Ana-Larisa Sasu", role: "1. Stv. Vorsitzende", photo: "sasu" },
       { name: "Luk Holzner", role: "2. Stv. Vorsitzender", photo: "holzner" },
     ],

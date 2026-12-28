@@ -16,7 +16,6 @@ import drohne from "../assets/photos/drohne.jpg";
 import drink from "../assets/photos/drink.jpg";
 import treppe from "../assets/photos/gruppe-stufen.jpg";
 import heft from "../assets/photos/gutscheinheft.jpg";
-import mitmachen from "../assets/photos/mitmachen.jpg";
 import ersti from "../assets/photos/ersti.jpeg";
 import gruppe from "../assets/photos/hero.webp";
 import bags from "../assets/photos/bag.jpg";
@@ -78,7 +77,7 @@ export async function getFotos() {
     startGross: bild(w.startseiteGross) ?? treppe,
     startKlein: bild(w.startseiteKlein) ?? drink,
     startTeam: bild(w.startseiteTeam) ?? drohne,
-    mitmachen: bild(w.mitmachen) ?? mitmachen,
+    mitmachen: bild(w.mitmachen) ?? treppe,
     studienstart: bild(w.studienstart) ?? ersti,
     gutscheinheft: bild(w.gutscheinheft) ?? heft,
     kooperation: bild(w.kooperationTeam) ?? gruppe,
