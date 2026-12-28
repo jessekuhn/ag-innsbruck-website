@@ -12,7 +12,8 @@ import { getEinsMalEins, getFotos, getTeam } from "../lib/cms";
 const fotos = await getFotos();
 const guide = await getEinsMalEins();
 const team = await getTeam();
-const personen = [...team.vorstand, ...team.oehVorsitz, ...team.fakultaeten.flatMap((g) => g.people)];
+/** Gesichterleiste: Vorstand, ÖH-Vorsitz und je Fakultät nur die erste Person (Vorsitz). */
+const personen = [...team.vorstand, ...team.oehVorsitz, ...team.fakultaeten.flatMap((g) => g.people.slice(0, 1))];
 const portraits = personen
   .filter((p, i) => p.bild && personen.findIndex((q) => q.name === p.name) === i)
   .slice(0, 12);

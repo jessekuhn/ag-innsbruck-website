@@ -4,7 +4,7 @@ Was als Nächstes ansteht. Erledigtes abhaken, Neues unten im passenden Block er
 
 ## Vor dem Onlinegehen
 
-- [ ] Auflage des Gutscheinhefts eintragen (Strapi → Fotos & Zahlen), ersetzt `[AUFLAGE]`
+- [x] Auflage des Gutscheinhefts eintragen: 10.000
 - [ ] Partnerlogos für die Gutscheinheft-Seite einpflegen (Strapi → Partner), ersetzt `[PARTNERLOGO]`
 - [ ] Innsbruck 1×1 als neue PDF mit aktuellem Vorstand hochladen
 - [ ] Hosting festlegen und Seite auf ag-innsbruck.at umziehen

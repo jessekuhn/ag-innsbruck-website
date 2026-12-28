@@ -2,5 +2,5 @@
 export const zahlen = {
   follower: "8.000+",
   /** Platzhalter, bis die Auflage feststeht. */
-  auflage: "[AUFLAGE]",
+  auflage: "10.000",
 };

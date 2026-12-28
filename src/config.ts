@@ -12,7 +12,7 @@ export const site = {
   /** Kontaktadresse im Kontaktblock aller Seiten. */
   email: "innsbruck@aktionsgemeinschaft.at",
   /** Adresse für Sponsoring/Gutscheinheft (Seite Kooperation). */
-  sponsoringEmail: "sponsoring@agibk.info",
+  sponsoringEmail: "sponsoring@ag-innsbruck.at",
 
   instagram: {
     handle: "ag_innsbruck",

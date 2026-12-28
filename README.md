@@ -67,7 +67,7 @@ Alte PDF-Links unter `/wp-content/…` werden per `.htaccess` auf das neue 1×1 
 
 - **Kein Facebook**, Instagram-Links in Kopfzeile, „Komm dazu“-Block und Fußzeile.
 - **Design „Mosaik“**: weiße Seite, gerundete Kacheln in CI-Farben. Text auf Orange ist dunkel, weil Weiß dort schlecht lesbar ist.
-- **Partner-Bereich** erscheint auf Startseite und Kooperation erst, wenn es Partner gibt. Die Gutscheinheft-Seite zeigt bis dahin Platzhalter: **vor dem Onlinegehen ersetzen**, ebenso `[AUFLAGE]`.
+- **Partner-Bereich** erscheint auf Startseite und Kooperation erst, wenn es Partner gibt. Die Gutscheinheft-Seite zeigt bis dahin Platzhalter: **vor dem Onlinegehen ersetzen**.
 - **Kein eingebetteter Instagram-Feed**, nur Links aufs Profil – keine Meta-Skripte, keine Cookies, kein API-Token.
 - **Kein Formular**: „Mitmachen“ öffnet eine vorbereitete E-Mail bzw. Instagram. Der Newsletter-Block (WordPress-Plugin) ist entfallen.
 - Schrift Montserrat (Social-/Print-CI) lokal eingebunden, keine Google-Fonts-Anfragen.
