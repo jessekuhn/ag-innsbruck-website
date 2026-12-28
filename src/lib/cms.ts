@@ -14,7 +14,7 @@ import { zahlen as lokaleZahlen } from "../data/partner";
 
 import drohne from "../assets/photos/drohne.jpg";
 import drink from "../assets/photos/drink.jpg";
-import treppe from "../assets/photos/team-cta.jpg";
+import treppe from "../assets/photos/gruppe-stufen.jpg";
 import heft from "../assets/photos/gutscheinheft.jpg";
 import mitmachen from "../assets/photos/mitmachen.jpg";
 import ersti from "../assets/photos/ersti.jpeg";
@@ -75,9 +75,9 @@ const website = async () => (await api("website?populate=*"))?.data ?? {};
 export async function getFotos() {
   const w = await website();
   return {
-    startGross: bild(w.startseiteGross) ?? drohne,
+    startGross: bild(w.startseiteGross) ?? treppe,
     startKlein: bild(w.startseiteKlein) ?? drink,
-    startTeam: bild(w.startseiteTeam) ?? treppe,
+    startTeam: bild(w.startseiteTeam) ?? drohne,
     mitmachen: bild(w.mitmachen) ?? mitmachen,
     studienstart: bild(w.studienstart) ?? ersti,
     gutscheinheft: bild(w.gutscheinheft) ?? heft,

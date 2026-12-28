@@ -8,18 +8,18 @@ export type Group = { title: string; intro?: string; people: Person[] };
 export const vorstand: Person[] = [
   { name: "Julian Herb", role: "Obmann", photo: "herb" },
   { name: "Gabriela Crnov", role: "1. Obmann-Stellvertreterin", photo: "crnov" },
-  { name: "Emma Heinzle", role: "Generalsekretärin" },
+  { name: "Emma Heinzle", role: "Generalsekretärin", photo: "heinzle" },
   { name: "Benjamin Ebner", role: "Finanzreferent", photo: "ebner" },
   { name: "Kim Schneider", role: "Medienreferentin", photo: "schneider" },
-  { name: "Hanna Türk", role: "Organisationsreferentin" },
+  { name: "Hanna Türk", role: "Organisationsreferentin", photo: "tuerk" },
   { name: "Jonas Ratzenböck", role: "Sponsoringreferent", photo: "ratzenboeck" },
-  { name: "Linda Dörn", role: "ÖH-Vorsitzende" },
-  { name: "Jesse Kuhn", role: "2. Stv. ÖH-Vorsitzender" },
+  { name: "Linda Dörn", role: "ÖH-Vorsitzende", photo: "doern" },
+  { name: "Jesse Kuhn", role: "2. Stv. ÖH-Vorsitzender", photo: "kuhn" },
 ];
 
 export const oehVorsitz: Person[] = [
-  { name: "Linda Dörn", role: "ÖH-Vorsitzende" },
-  { name: "Jesse Kuhn", role: "2. Stv. ÖH-Vorsitzender" },
+  { name: "Linda Dörn", role: "ÖH-Vorsitzende", photo: "doern" },
+  { name: "Jesse Kuhn", role: "2. Stv. ÖH-Vorsitzender", photo: "kuhn" },
 ];
 
 export const fakultaeten: Group[] = [
@@ -27,8 +27,8 @@ export const fakultaeten: Group[] = [
     title: "FV SoWi",
     people: [
       { name: "Hannah Wiedemann", role: "Vorsitzende" },
-      { name: "Ana-Larisa Sasu", role: "1. Stv. Vorsitzende" },
-      { name: "Luk Holzner", role: "2. Stv. Vorsitzender" },
+      { name: "Ana-Larisa Sasu", role: "1. Stv. Vorsitzende", photo: "sasu" },
+      { name: "Luk Holzner", role: "2. Stv. Vorsitzender", photo: "holzner" },
     ],
   },
   {
