@@ -130,17 +130,19 @@ export async function getTeam() {
     return {
       vorstand: team.vorstand.map(lokal),
       oehVorsitz: team.oehVorsitz.map(lokal),
+      senat: team.senat.map(lokal),
       fakultaeten: team.fakultaeten.map((g) => ({ title: g.title, people: g.people.map(lokal) })),
       sponsoring: lokal(team.sponsoringKontakt) as Person | undefined,
     };
   }
   const aus = (bereich: string): Person[] =>
     rows.filter((r) => r.bereich === bereich).map((r) => ({ name: r.name, role: r.rolle, bild: bild(r.foto) }));
-  const fest = ["Vorstand", "ÖH-Vorsitz", "Sponsoring-Kontakt"];
+  const fest = ["Vorstand", "ÖH-Vorsitz", "Senat", "Sponsoring-Kontakt"];
   const gruppen = [...new Set(rows.map((r) => r.bereich as string))].filter((b) => !fest.includes(b));
   return {
     vorstand: aus("Vorstand"),
     oehVorsitz: aus("ÖH-Vorsitz"),
+    senat: aus("Senat"),
     fakultaeten: gruppen.map((title) => ({ title, people: aus(title) })),
     sponsoring: aus("Sponsoring-Kontakt")[0] as Person | undefined,
   };

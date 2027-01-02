@@ -22,6 +22,10 @@ export const oehVorsitz: Person[] = [
   { name: "Jesse Kuhn", role: "2. Stv. ÖH-Vorsitzender", photo: "kuhn" },
 ];
 
+export const senat: Person[] = [
+  { name: "Lukas Plattner", role: "2. Stv. Vorsitzender", photo: "plattner" },
+];
+
 export const fakultaeten: Group[] = [
   {
     title: "FV SoWi",
