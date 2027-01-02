@@ -4,7 +4,8 @@ import PersonCard from "../components/PersonCard.astro";
 import JoinCta from "../components/JoinCta.astro";
 import { getTeam } from "../lib/cms";
 
-const { vorstand, oehVorsitz, senat, fakultaeten } = await getTeam();
+const { vorstand, oehVorsitz, senat, senatUnten, fakultaeten } = await getTeam();
+const abschnitte = senatUnten ? ["fakultaeten", "senat"] : ["senat", "fakultaeten"];
 
 const werte = [
   {
@@ -78,44 +79,48 @@ const werte = [
   </section>
 
   {
-    senat.length > 0 && (
-      <section class="section" aria-labelledby="senat">
-        <div class="wide">
-          <div class="intro">
-            <h2 id="senat">Deine Stimme im Senat</h2>
-            <p class="muted">
-              Der Senat ist eines der obersten Organe der Universität und entscheidet unter anderem über
-              Studienpläne. Auch Studierende sind dort vertreten, und die AG gestaltet mit.
-            </p>
+    abschnitte.map((a) =>
+      a === "senat" ? (
+        senat.length > 0 && (
+          <section class="section" aria-labelledby="senat">
+            <div class="wide">
+              <div class="intro">
+                <h2 id="senat">Deine Stimme im Senat</h2>
+                <p class="muted">
+                  Der Senat ist eines der obersten Organe der Universität und entscheidet unter anderem über
+                  Studienpläne. Auch Studierende sind dort vertreten, und die AG gestaltet mit.
+                </p>
+              </div>
+              <div class="grid people">{senat.map((p) => <PersonCard person={p} />)}</div>
+            </div>
+          </section>
+        )
+      ) : (
+        <section class="section" aria-labelledby="fv">
+          <div class="wide">
+            <div class="intro">
+              <h2 id="fv">Deine AGents auf der Fakultät</h2>
+              <p class="muted">
+                Auf zahlreichen Fakultätsvertretungen arbeiten unsere AGents täglich und vertreten dich in den
+                verschiedensten Gremien. Sie arbeiten an Änderungen deines Curriculums mit und sind in die
+                Auswahlverfahren der Professoren miteinbezogen. Einer der wichtigsten Services der FV ist die
+                Beratung. Egal ob du Fragen zur Wohnungssuche, zur StEOP oder Prüfungsantritten hast, auf deiner
+                Fakultätsvertretung wirst du bestens beraten!
+              </p>
+            </div>
+            {
+              fakultaeten.map((g) => (
+                <div class="group">
+                  <h3>{g.title}</h3>
+                  <div class="grid people">{g.people.map((p) => <PersonCard person={p} />)}</div>
+                </div>
+              ))
+            }
           </div>
-          <div class="grid people">{senat.map((p) => <PersonCard person={p} />)}</div>
-        </div>
-      </section>
+        </section>
+      ),
     )
   }
-
-  <section class="section" aria-labelledby="fv">
-    <div class="wide">
-      <div class="intro">
-        <h2 id="fv">Deine AGents auf der Fakultät</h2>
-        <p class="muted">
-          Auf zahlreichen Fakultätsvertretungen arbeiten unsere AGents täglich und vertreten dich in den
-          verschiedensten Gremien. Sie arbeiten an Änderungen deines Curriculums mit und sind in die
-          Auswahlverfahren der Professoren miteinbezogen. Einer der wichtigsten Services der FV ist die
-          Beratung. Egal ob du Fragen zur Wohnungssuche, zur StEOP oder Prüfungsantritten hast, auf deiner
-          Fakultätsvertretung wirst du bestens beraten!
-        </p>
-      </div>
-      {
-        fakultaeten.map((g) => (
-          <div class="group">
-            <h3>{g.title}</h3>
-            <div class="grid people">{g.people.map((p) => <PersonCard person={p} />)}</div>
-          </div>
-        ))
-      }
-    </div>
-  </section>
 
   <JoinCta />
 </Base>

@@ -7,7 +7,14 @@ Was als Nächstes ansteht. Erledigtes abhaken, Neues unten im passenden Block er
 - [x] Auflage des Gutscheinhefts eintragen: 10.000
 - [ ] Partnerlogos für die Gutscheinheft-Seite einpflegen (Strapi → Partner), ersetzt `[PARTNERLOGO]`
 - [ ] Innsbruck 1×1 als neue PDF mit aktuellem Vorstand hochladen
-- [ ] Hosting festlegen und Seite auf ag-innsbruck.at umziehen
+- [x] Hosting festlegen und Seite auf ag-innsbruck.at umziehen (netcup, Ordner `ag-neu`)
+
+## Online bearbeiten (später)
+
+- [ ] Entscheiden: Strapi auf einem kleinen Server (VPS, mind. 2 GB RAM) oder kostenloser Editor über GitHub
+- [ ] Klären, wer sich dauerhaft um Updates und Backups kümmert
+- [ ] Automatisch veröffentlichen: in Strapi speichern, Seite baut sich neu und wird zu netcup hochgeladen
+- [ ] Zugänge mit eingeschränkter Rolle und kurze Anleitung für alle, die Inhalte pflegen
 
 ## Fotos
 

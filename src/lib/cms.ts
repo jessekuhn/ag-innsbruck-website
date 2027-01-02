@@ -131,6 +131,7 @@ export async function getTeam() {
       vorstand: team.vorstand.map(lokal),
       oehVorsitz: team.oehVorsitz.map(lokal),
       senat: team.senat.map(lokal),
+      senatUnten: false,
       fakultaeten: team.fakultaeten.map((g) => ({ title: g.title, people: g.people.map(lokal) })),
       sponsoring: lokal(team.sponsoringKontakt) as Person | undefined,
     };
@@ -139,10 +140,14 @@ export async function getTeam() {
     rows.filter((r) => r.bereich === bereich).map((r) => ({ name: r.name, role: r.rolle, bild: bild(r.foto) }));
   const fest = ["Vorstand", "ÖH-Vorsitz", "Senat", "Sponsoring-Kontakt"];
   const gruppen = [...new Set(rows.map((r) => r.bereich as string))].filter((b) => !fest.includes(b));
+  // „Reihenfolge“ in Strapi entscheidet, ob der Senat über oder unter den Fakultäten steht.
+  const erste = (passt: (bereich: string) => boolean) => rows.findIndex((r) => passt(r.bereich));
+  const senatUnten = gruppen.length > 0 && erste((b) => b === "Senat") > erste((b) => gruppen.includes(b));
   return {
     vorstand: aus("Vorstand"),
     oehVorsitz: aus("ÖH-Vorsitz"),
     senat: aus("Senat"),
+    senatUnten,
     fakultaeten: gruppen.map((title) => ({ title, people: aus(title) })),
     sponsoring: aus("Sponsoring-Kontakt")[0] as Person | undefined,
   };
